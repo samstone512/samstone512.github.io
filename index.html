@@ -1,10 +1,951 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Parsa Samimi</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parsa Samimi | Polymath, Full-Stack Maker & AI Builder</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #090b0e;
+      --bg-card: #10141a;
+      --bg-card-hover: #161c24;
+      --border: #222a36;
+      --border-accent: rgba(255, 122, 26, 0.4);
+      --orange: #ff7a1a;
+      --orange-glow: rgba(255, 122, 26, 0.25);
+      --cyan: #00f0ff;
+      --cyan-glow: rgba(0, 240, 255, 0.25);
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --font-mono: 'Fira Code', monospace;
+      --font-sans: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(rgba(255, 122, 26, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 11, 14, 0.85);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--orange);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      margin-left: 1.5rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 6rem;
+      padding-top: 1rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      background: rgba(255, 122, 26, 0.1);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--orange);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--orange);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 .highlight {
+      color: var(--orange);
+      text-shadow: 0 0 25px var(--orange-glow);
+    }
+
+    .hero-tagline {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .quote-box {
+      background: rgba(16, 20, 26, 0.7);
+      border-left: 3px solid var(--cyan);
+      padding: 0.8rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #b3c0d1;
+      margin-bottom: 2rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #000;
+      border: 1px solid var(--orange);
+      box-shadow: 0 0 15px var(--orange-glow);
+    }
+
+    .btn-primary:hover {
+      background: #ff8e38;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Interactive Mechanism Canvas Card */
+    .sim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .sim-header .live-tag {
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 240px;
+      background: #06080a;
+      border-radius: 6px;
+      display: block;
+      cursor: grab;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    .sim-controls {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .sim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+    }
+
+    .sim-row span.val {
+      color: var(--orange);
+      font-weight: bold;
+    }
+
+    /* Section Styles */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+    }
+
+    .section-title span.slash {
+      color: var(--orange);
+    }
+
+    /* Projects & Maker Grid */
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      border-color: var(--orange);
+      color: #fff;
+      background: rgba(255, 122, 26, 0.1);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Placeholder Square Frame */
+    .img-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #090d12;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .img-placeholder i {
+      margin-bottom: 8px;
+      color: var(--orange);
+    }
+
+    .img-placeholder .dim {
+      opacity: 0.5;
+      font-size: 0.65rem;
+      margin-top: 4px;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .tech-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .tech-tag {
+      background: #19202a;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #cbd5e1;
+    }
+
+    /* Timeline / Journey Section */
+    .journey-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 5rem;
+      position: relative;
+    }
+
+    .journey-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .stage-indicator {
+      color: var(--orange);
+      font-weight: bold;
+    }
+
+    .key-hint {
+      color: var(--text-muted);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .key-btn {
+      background: #1e2632;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .journey-display {
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 1rem;
+      background: #090c10;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .journey-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      background: rgba(255, 122, 26, 0.1);
+      border: 1px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .journey-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+      color: #fff;
+    }
+
+    .journey-info .year {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .journey-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    @media (max-width: 868px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .journey-display {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
-<body style="background-color: #0f0f11; color: #ffffff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;">
-    <h1>Hello World, I am Parsa</h1>
-</body>
-</html>
+<body>
+
+  <!-- Top Navbar -->
+  <header>
+    <div class="brand">
+      <i data-lucide="cpu" style="width: 20px; height: 20px;"></i>
+      PARSA.SAMIMI <span>// polymath</span>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Built & Now</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+      <div>
+        <div class="hero-badge">
+          <div class="dot"></div>
+          AVAILABLE FOR CRAZY IDEAS & RESEARCH
+        </div>
+        <h1>Hi, I'm <span class="highlight">Parsa</span>.</h1>
+        <p class="hero-tagline">
+          Mechanical Engineer by degree, Maker & Polymath by passion. I vibe-code with AI, weld chassis, build smart hubs, and love turning abstract problems into physical realities.
+        </p>
+
+        <div class="quote-box">
+          // core philosophy<br>
+          <strong>"چراشو که بفهمی چطورش میاد..."</strong><br>
+          <span style="opacity: 0.7; font-size: 0.75rem;">If you know the WHY, you'll figure out the HOW.</span>
+        </div>
+
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">
+            <i data-lucide="wrench" style="width: 16px;"></i> Explore My Lab
+          </a>
+          <a href="https://github.com/samstone512" target="_blank" class="btn btn-secondary">
+            <i data-lucide="github" style="width: 16px;"></i> GitHub Profile
+          </a>
+          <a href="https://www.youtube.com/@Parsa_Samimi" target="_blank" class="btn btn-secondary">
+            <i data-lucide="youtube" style="width: 16px; color: #ff4d4d;"></i> YouTube
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Mechanical SEA Joint Sim -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span>SERIES ELASTIC ACTUATOR (SEA) SIM</span>
+          <span class="live-tag"><i data-lucide="activity" style="width: 14px;"></i> Interactive</span>
+        </div>
+        <canvas id="seaCanvas"></canvas>
+        <div class="sim-controls">
+          <div class="sim-row">
+            <span>KNEE ANGLE (θ):</span>
+            <span class="val" id="angleVal">45°</span>
+          </div>
+          <div class="sim-row">
+            <span>SPRING DEFLECTION (Δx):</span>
+            <span class="val" id="defVal">12.4 mm</span>
+          </div>
+          <div class="sim-row">
+            <span>ESTIMATED ASSIST TORQUE:</span>
+            <span class="val" id="torqueVal">18.6 Nm</span>
+          </div>
+          <div style="font-size: 0.65rem; color: #556577; margin-top: 4px;">
+            * Click & drag inside canvas to simulate exoskeleton joint load
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="section-title">
+        <span class="slash">//</span> BUILT & IN-PROGRESS
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterProjects('all')">All Work</button>
+        <button class="tab-btn" onclick="filterProjects('hardware')">Hardware & Tinkering</button>
+        <button class="tab-btn" onclick="filterProjects('software')">AI & Software</button>
+        <button class="tab-btn" onclick="filterProjects('media')">Media & Video</button>
+        <button class="tab-btn" onclick="filterProjects('academic')">Academic & Research</button>
+      </div>
+
+      <div class="project-grid">
+
+        <!-- 1. Exoskeleton -->
+        <div class="project-card" data-category="hardware academic">
+          <div class="img-placeholder">
+            <i data-lucide="image" style="width: 32px; height: 32px;"></i>
+            <span>[ Square Photo Placeholder ]</span>
+            <span class="dim">Replace with Exoskeleton photo (1:1)</span>
+          </div>
+          <div class="card-body">
+            <span class="card-badge">Completed • Research</span>
+            <h3 class="card-title">Knee Exoskeleton Robot</h3>
+            <p class="card-desc">
+              Designed and manufactured an assistive knee exoskeleton with series elastic actuator (SEA) and fuzzy feedback control. Published in MME Journal.
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">SolidWorks</span>
+              <span class="tech-tag">MATLAB/Simulink</span>
+              <span class="tech-tag">Control Theory</span>
+              <span class="tech-tag">Fabrication</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Second Brain AI -->
+        <div class="project-card" data-category="software">
+          <div class="img-placeholder">
+            <i data-lucide="brain-circuit" style="width: 32px; height: 32px;"></i>
+            <span>[ Square Photo Placeholder ]</span>
+            <span class="dim">Replace with SecondBrain architecture/screenshot</span>
+          </div>
+          <div class="card-body">
+            <span class="card-badge" style="color: var(--orange);">In Progress • Active</span>
+            <h3 class="card-title">Second-Brain AI Bot</h3>
+            <p class="card-desc">
+              Personal intelligent assistant bot connecting AI models with Notion & vector databases to auto-categorize bills, images, notes, and tasks.
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Telegram API</span>
+              <span class="tech-tag">Notion API</span>
+              <span class="tech-tag">LLMs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. TEC GPU Cooling Booster -->
+        <div class="project-card" data-category="hardware">
+          <div class="img-placeholder">
+            <i data-lucide="cpu" style="width: 32px; height: 32px;"></i>
+            <span>[ Square Photo Placeholder ]</span>
+            <span class="dim">Replace with TEC Mod / GPU Rig photo</span>
+          </div>
+          <div class="card-body">
+            <span class="card-badge">Hardware Mod</span>
+            <h3 class="card-title">Custom TEC GPU Cooler</h3>
+            <p class="card-desc">
+              Built a Peltier thermoelectric cooling (TEC) booster for desktop GPU. Included custom metal cutting, structural welding, and heat-sink thermal balancing.
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">Thermal Eng</span>
+              <span class="tech-tag">Welding</span>
+              <span class="tech-tag">Electronics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Cyberpunk Smart Home Hub -->
+        <div class="project-card" data-category="hardware software">
+          <div class="img-placeholder">
+            <i data-lucide="home" style="width: 32px; height: 32px;"></i>
+            <span>[ Square Photo Placeholder ]</span>
+            <span class="dim">Replace with Cyberpunk Hub photo</span>
+          </div>
+          <div class="card-body">
+            <span class="card-badge">Completed</span>
+            <h3 class="card-title">Cyberpunk-SmartHome-Hub</h3>
+            <p class="card-desc">
+              ESP32 & Arduino-based decentralized room automation system with retro cyberpunk ambient controls, sensor arrays, and C++ firmware.
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">ESP32</span>
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">IoT</span>
+              <span class="tech-tag">Sensors</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. YouTube & Media Production -->
+        <div class="project-card" data-category="media">
+          <div class="img-placeholder">
+            <i data-lucide="video" style="width: 32px; height: 32px;"></i>
+            <span>[ Square Photo Placeholder ]</span>
+            <span class="dim">Replace with YouTube Channel Banner / Rig</span>
+          </div>
+          <div class="card-body">
+            <span class="card-badge" style="color: var(--orange);">Ongoing</span>
+            <h3 class="card-title">Deep Thinking & Self-Dev Channel</h3>
+            <p class="card-desc">
+              Independent video creator producing challenging philosophical & self-improvement content. Years of experience in broadcast camera work (TV documentary "Bzan Berim").
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">Premiere Pro</span>
+              <span class="tech-tag">DaVinci Resolve</span>
+              <span class="tech-tag">Cinematography</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Compact Ozone Generator -->
+        <div class="project-card" data-category="hardware">
+          <div class="img-placeholder">
+            <i data-lucide="zap" style="width: 32px; height: 32px;"></i>
+            <span>[ Square Photo Placeholder ]</span>
+            <span class="dim">Replace with Ozone Generator photo</span>
+          </div>
+          <div class="card-body">
+            <span class="card-badge">Maker Prototype</span>
+            <h3 class="card-title">Portable Ozone Generator</h3>
+            <p class="card-desc">
+              Battery-powered high-voltage converter applying rapid electrical charge to air for sterilization and heavy odor elimination in compact spaces.
+            </p>
+            <div class="tech-tags">
+              <span class="tech-tag">High Voltage</span>
+              <span class="tech-tag">Li-ion</span>
+              <span class="tech-tag">Hardware</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Journey Section -->
+    <section id="journey">
+      <div class="section-title">
+        <span class="slash">//</span> THE JOURNEY
+      </div>
+
+      <div class="journey-box">
+        <div class="journey-controls">
+          <div>STAGE <span id="stageNum" class="stage-indicator">01 / 06</span></div>
+          <div class="key-hint">
+            <button class="key-btn" onclick="prevStage()">←</button>
+            <button class="key-btn" onclick="nextStage()">→</button>
+            <span>OR USE ARROW KEYS</span>
+          </div>
+        </div>
+
+        <div class="journey-display">
+          <div class="journey-icon" id="journeyIcon">
+            <i data-lucide="rocket" style="width: 28px; height: 28px;"></i>
+          </div>
+          <div class="journey-info">
+            <div class="year" id="journeyYear">2017</div>
+            <h3 id="journeyTitle">First Steps in Engineering & Water Rockets</h3>
+            <p id="journeyDesc">Won 2nd place in water rocket competition at Semnan University. Discovered the obsession with aerodynamics and mechanical experimentation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Socials -->
+    <section id="contact" style="text-align: center; margin-bottom: 4rem;">
+      <div class="section-title" style="justify-content: center;">
+        <span class="slash">//</span> LET'S BUILD SOMETHING
+      </div>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">
+        Got a challenging robotics problem, an AI bot idea, or just want to geek out over mechanical teardowns? Reach out!
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <a href="mailto:parsasamimi512@gmail.com" class="btn btn-primary">
+          <i data-lucide="mail" style="width: 16px;"></i> parsasamimi512@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/parsa-samimi-647977254/" target="_blank" class="btn btn-secondary">
+          <i data-lucide="linkedin" style="width: 16px;"></i> LinkedIn
+        </a>
+        <a href="https://t.me/parsa_samimi" target="_blank" class="btn btn-secondary">
+          <i data-lucide="send" style="width: 16px;"></i> Telegram
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Parsa Samimi • Built with Curiosity & Vibe Coding • Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ----------------------------------------------------
+    // Interactive SEA (Series Elastic Actuator) Canvas
+    // ----------------------------------------------------
+    const canvas = document.getElementById('seaCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+
+    function resizeCanvas() {
+      width = canvas.parentElement.clientWidth - 40;
+      height = 240;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let jointAngle = 45; // degrees
+    let isDragging = false;
+
+    function drawSEA() {
+      ctx.clearRect(0, 0, width, height);
+      
+      const originX = width * 0.35;
+      const originY = height * 0.75;
+      const length1 = 80;
+      const length2 = 90;
+
+      // Draw Thigh Link
+      ctx.strokeStyle = '#2a3547';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(originX - 40, originY - 100);
+      ctx.lineTo(originX, originY);
+      ctx.stroke();
+
+      // Knee Joint Pivot
+      ctx.fillStyle = '#ff7a1a';
+      ctx.beginPath();
+      ctx.arc(originX, originY, 9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Shin Link (Dynamic Angle)
+      const rad = (jointAngle * Math.PI) / 180;
+      const kneeEndX = originX + length2 * Math.sin(rad);
+      const kneeEndY = originY + length2 * Math.cos(rad);
+
+      ctx.strokeStyle = '#00f0ff';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(originX, originY);
+      ctx.lineTo(kneeEndX, kneeEndY);
+      ctx.stroke();
+
+      // Series Spring visual representation
+      ctx.strokeStyle = '#ff7a1a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const springStartX = originX - 25;
+      const springStartY = originY - 40;
+      ctx.moveTo(springStartX, springStartY);
+      
+      const coils = 6;
+      const springLength = Math.hypot(kneeEndX - springStartX, kneeEndY - springStartY) * 0.55;
+      for (let i = 0; i <= coils; i++) {
+        const t = i / coils;
+        const x = springStartX + (kneeEndX - springStartX) * t * 0.6 + (i % 2 === 0 ? 8 : -8);
+        const y = springStartY + (kneeEndY - springStartY) * t * 0.6;
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // End Effector Dot
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(kneeEndX, kneeEndY, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    drawSEA();
+
+    function updateSimulation(e) {
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+      
+      const originX = width * 0.35;
+      const originY = height * 0.75;
+      
+      let angle = Math.atan2(mouseX - originX, mouseY - originY) * (180 / Math.PI);
+      angle = Math.max(15, Math.min(105, angle));
+      jointAngle = angle;
+
+      // Update text values
+      document.getElementById('angleVal').innerText = jointAngle.toFixed(1) + '°';
+      const deflection = (Math.abs(jointAngle - 30) * 0.35).toFixed(1);
+      document.getElementById('defVal').innerText = deflection + ' mm';
+      const torque = (deflection * 1.5).toFixed(1);
+      document.getElementById('torqueVal').innerText = torque + ' Nm';
+
+      drawSEA();
+    }
+
+    canvas.addEventListener('mousedown', (e) => { isDragging = true; updateSimulation(e); });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    canvas.addEventListener('mousemove', (e) => { if (isDragging) updateSimulation(e); });
+
+    // Touch support for mobile
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        updateSimulation(e.touches[0]);
+      }
+    });
+
+    // ----------------------------------------------------
+    // Project Category Filtering
+    // ----------------------------------------------------
+    function filterProjects(cat) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        const categories = card.getAttribute('data-category');
+        if (cat === 'all' || categories.includes(cat)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // ----------------------------------------------------
+    // Journey Timeline Stages
+    // ----------------------------------------------------
+    const stages = [
+      {
+        year: '2015 – 2017',
+        icon: 'rocket',
+        title: 'Entering SUT & First Competitions',
+        desc: 'Started 

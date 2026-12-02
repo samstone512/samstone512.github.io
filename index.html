@@ -3,949 +3,970 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parsa Samimi | Polymath, Full-Stack Maker & AI Builder</title>
+  <title>Parsa Samimi // Polymath • Full-Stack Hardware & AI Maker</title>
   
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     :root {
-      --bg: #090b0e;
-      --bg-card: #10141a;
-      --bg-card-hover: #161c24;
-      --border: #222a36;
-      --border-accent: rgba(255, 122, 26, 0.4);
-      --orange: #ff7a1a;
-      --orange-glow: rgba(255, 122, 26, 0.25);
-      --cyan: #00f0ff;
-      --cyan-glow: rgba(0, 240, 255, 0.25);
-      --text: #e6edf3;
-      --text-muted: #8b949e;
-      --font-mono: 'Fira Code', monospace;
-      --font-sans: 'Space Grotesk', sans-serif;
+      --bg-pitch: #060709;
+      --bg-panel: #0d1015;
+      --bg-card: rgba(16, 20, 27, 0.75);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-metallic: #263140;
+      
+      --accent-orange: #ff7300;
+      --accent-orange-glow: rgba(255, 115, 0, 0.35);
+      --accent-amber: #ffaa00;
+      --accent-cyan: #00e5ff;
+      --accent-cyan-dim: rgba(0, 229, 255, 0.2);
+      
+      --text-main: #f0f4f8;
+      --text-dim: #7f8c9b;
+      --text-dark: #414d5c;
+      
+      --font-code: 'JetBrains Mono', monospace;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      cursor: default;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      background-image: 
-        radial-gradient(rgba(255, 122, 26, 0.04) 1px, transparent 1px),
-        radial-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
+      background-color: var(--bg-pitch);
+      color: var(--text-main);
+      font-family: var(--font-body);
       overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Nav */
+    /* Ambient Torch / Cursor Spotlight */
+    #torch {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 700px;
+      height: 700px;
+      margin-left: -350px;
+      margin-top: -350px;
+      background: radial-gradient(circle, rgba(255, 115, 0, 0.08) 0%, rgba(0, 229, 255, 0.03) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.05s ease-out;
+      border-radius: 50%;
+    }
+
+    /* Engineering PCB & Grid Background Overlay */
+    .blueprint-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 40px 40px, 120px 120px, 120px 120px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Status Bar & Nav */
     header {
       position: sticky;
       top: 0;
-      backdrop-filter: blur(12px);
-      background: rgba(9, 11, 14, 0.85);
-      border-bottom: 1px solid var(--border);
       z-index: 100;
-      padding: 1rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 1.1rem 3rem;
+      background: rgba(6, 7, 9, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .brand {
-      font-family: var(--font-mono);
+    .brand-mark {
+      font-family: var(--font-code);
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--orange);
       letter-spacing: -0.5px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .brand span {
-      color: var(--cyan);
-    }
-
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      margin-left: 1.5rem;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--orange);
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem;
-    }
-
-    /* Hero Section */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 3rem;
-      align-items: center;
-      margin-bottom: 6rem;
-      padding-top: 1rem;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
-      background: rgba(255, 122, 26, 0.1);
-      border: 1px solid var(--border-accent);
-      border-radius: 20px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--orange);
-      margin-bottom: 1.2rem;
-    }
-
-    .hero-badge .dot {
+    .brand-mark .dot-pulse {
       width: 8px;
       height: 8px;
-      background: var(--orange);
+      background-color: var(--accent-orange);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--orange);
-      animation: pulse 2s infinite;
+      box-shadow: 0 0 10px var(--accent-orange);
+      animation: pulse 2s infinite ease-in-out;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.7); opacity: 0.4; }
     }
 
-    .hero h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 .highlight {
-      color: var(--orange);
-      text-shadow: 0 0 25px var(--orange-glow);
-    }
-
-    .hero-tagline {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      margin-bottom: 1.8rem;
-    }
-
-    .quote-box {
-      background: rgba(16, 20, 26, 0.7);
-      border-left: 3px solid var(--cyan);
-      padding: 0.8rem 1.2rem;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: #b3c0d1;
-      margin-bottom: 2rem;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .btn-group {
+    nav {
       display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0.75rem 1.5rem;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
+    nav a {
+      color: var(--text-dim);
       text-decoration: none;
-      transition: all 0.25s ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--orange);
-      color: #000;
-      border: 1px solid var(--orange);
-      box-shadow: 0 0 15px var(--orange-glow);
-    }
-
-    .btn-primary:hover {
-      background: #ff8e38;
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      transform: translateY(-2px);
-    }
-
-    /* Interactive Mechanism Canvas Card */
-    .sim-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      position: relative;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .sim-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-    }
-
-    .sim-header .live-tag {
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    canvas {
-      width: 100%;
-      height: 240px;
-      background: #06080a;
-      border-radius: 6px;
-      display: block;
-      cursor: grab;
-    }
-
-    canvas:active {
-      cursor: grabbing;
-    }
-
-    .sim-controls {
-      margin-top: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-    }
-
-    .sim-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--text-muted);
-    }
-
-    .sim-row span.val {
-      color: var(--orange);
-      font-weight: bold;
-    }
-
-    /* Section Styles */
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 2rem;
-      font-family: var(--font-mono);
-    }
-
-    .section-title span.slash {
-      color: var(--orange);
-    }
-
-    /* Projects & Maker Grid */
-    .filter-tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.5rem 1rem;
-      font-family: var(--font-mono);
+      font-family: var(--font-code);
       font-size: 0.8rem;
-      border-radius: 6px;
+      letter-spacing: 0.5px;
+      transition: color 0.2s, text-shadow 0.2s;
       cursor: pointer;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent-orange);
+      text-shadow: 0 0 8px var(--accent-orange-glow);
+    }
+
+    .cv-pill {
+      border: 1px solid var(--border-metallic);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--text-main);
+      text-decoration: none;
       transition: all 0.2s;
     }
 
-    .tab-btn.active, .tab-btn:hover {
-      border-color: var(--orange);
-      color: #fff;
-      background: rgba(255, 122, 26, 0.1);
+    .cv-pill:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+      box-shadow: 0 0 12px var(--accent-orange-glow);
     }
 
+    /* Main Frame */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    /* Hero & Live Mechanical Mechanism */
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      margin-bottom: 7rem;
+      align-items: center;
+    }
+
+    .hero-meta {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--accent-orange);
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #fff 30%, var(--accent-orange) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-philosophy {
+      border-left: 2px solid var(--accent-orange);
+      padding-left: 1.25rem;
+      margin-bottom: 2rem;
+      background: rgba(255, 115, 0, 0.02);
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+    }
+
+    .hero-philosophy .fa-quote {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      margin-bottom: 0.3rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .hero-philosophy .en-sub {
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-dim);
+      margin-bottom: 2.2rem;
+      line-height: 1.7;
+    }
+
+    /* Interactive Artillery / SEA Mechanism Panel */
+    .mechanism-pod {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-metallic);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .pod-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-code);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .pod-top .badge {
+      color: var(--accent-cyan);
+    }
+
+    #cadCanvas {
+      width: 100%;
+      height: 240px;
+      background: #040507;
+      border: 1px solid #171d26;
+      border-radius: 8px;
+      cursor: crosshair;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+    }
+
+    .telemetry-item {
+      background: #090c10;
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .telemetry-item .label {
+      color: var(--text-dark);
+      font-size: 0.68rem;
+      display: block;
+    }
+
+    .telemetry-item .value {
+      color: var(--accent-orange);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* ABOUT SECTION (Replica & Upgrade of Bijan's Layout) */
+    .section-header {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-header .period {
+      color: var(--accent-orange);
+    }
+
+    .about-split {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 3.5rem;
+      margin-bottom: 7rem;
+    }
+
+    /* Photo Frame Frame styled after Bijan Mehr's neon glow border */
+    .profile-frame-wrap {
+      position: sticky;
+      top: 100px;
+    }
+
+    .profile-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #0e1218;
+      border-radius: 18px;
+      border: 2px solid #233042;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 115, 0, 0.08);
+      transition: border-color 0.3s;
+    }
+
+    .profile-frame:hover {
+      border-color: var(--accent-orange);
+    }
+
+    .profile-frame .upload-hint {
+      text-align: center;
+      padding: 1.5rem;
+      font-family: var(--font-code);
+      color: var(--text-dim);
+    }
+
+    .profile-frame .upload-hint i {
+      color: var(--accent-orange);
+      margin-bottom: 0.8rem;
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none; /* activated when user places img */
+    }
+
+    .about-content h3 {
+      font-family: var(--font-code);
+      font-size: 1.05rem;
+      color: var(--accent-orange);
+      margin: 2rem 0 1rem 0;
+      letter-spacing: 0.5px;
+    }
+
+    .about-content p {
+      color: #b5c2d1;
+      font-size: 0.98rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 1.4rem;
+      color: var(--text-dim);
+      font-size: 0.92rem;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    .bullet-list li strong {
+      color: var(--text-main);
+    }
+
+    /* Pills Skill Matrix */
+    .skills-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+
+    .skill-capsule {
+      background: rgba(22, 28, 38, 0.6);
+      border: 1px solid var(--border-metallic);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: var(--font-code);
+      font-size: 0.78rem;
+      color: #d1dbe5;
+      transition: all 0.2s;
+    }
+
+    .skill-capsule:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    /* WW2 ARTILLERY MECHANICAL DIAL TIMELINE */
+    .vintage-dial-wrap {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-metallic);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 7rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dial-console {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* Mechanical Stepper Dial Graphics */
+    .rotary-mechanism {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .turret-dial {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1a222d 20%, #0d1117 75%);
+      border: 6px solid #232d3b;
+      box-shadow: inset 0 0 15px #000, 0 10px 25px rgba(0,0,0,0.8);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .turret-dial::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      width: 4px;
+      height: 20px;
+      background: var(--accent-orange);
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--accent-orange);
+    }
+
+    .dial-center-cap {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #11161d;
+      border: 2px solid #334254;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .dial-nav-triggers {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .mech-crank-btn {
+      background: #151c24;
+      border: 1px solid var(--border-metallic);
+      color: var(--text-main);
+      padding: 0.5rem 1.2rem;
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .mech-crank-btn:hover {
+      background: var(--accent-orange);
+      color: #000;
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 12px var(--accent-orange-glow);
+    }
+
+    .chronicle-view {
+      background: #07090c;
+      border: 1px solid #1c2430;
+      border-radius: 12px;
+      padding: 2rem;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .chronicle-view .stage-tag {
+      font-family: var(--font-code);
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .chronicle-view h4 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .chronicle-view p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* INTERACTIVE BREADBOARD & IOT CARD (Electronics Modding) */
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 5rem;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 7rem;
     }
 
-    .project-card {
+    .tech-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: all 0.25s ease;
+      position: relative;
     }
 
-    .project-card:hover {
-      border-color: var(--border-accent);
+    .tech-card:hover {
+      border-color: rgba(255, 115, 0, 0.4);
       transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
-    /* Placeholder Square Frame */
-    .img-placeholder {
+    /* Circuit Trace Lines on Card */
+    .circuit-wire {
+      position: absolute;
+      top: 0;
+      right: 20px;
+      width: 2px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent-cyan), transparent);
+      opacity: 0.6;
+    }
+
+    /* Square Frame (1:1) with Upload Callout */
+    .card-square-media {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #090d12;
-      border-bottom: 1px solid var(--border);
+      background: #090c10;
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
       position: relative;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 1rem;
       text-align: center;
+      padding: 1.5rem;
     }
 
-    .img-placeholder i {
-      margin-bottom: 8px;
-      color: var(--orange);
+    .card-square-media i {
+      color: var(--accent-orange);
+      margin-bottom: 0.75rem;
     }
 
-    .img-placeholder .dim {
-      opacity: 0.5;
+    .card-square-media .hint {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: #d1dbe5;
+    }
+
+    .card-square-media .spec {
+      font-family: var(--font-code);
       font-size: 0.65rem;
+      color: var(--text-dark);
       margin-top: 4px;
     }
 
-    .card-body {
-      padding: 1.25rem;
+    .card-info {
+      padding: 1.5rem;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      flex: 1;
     }
 
-    .card-badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
+    .card-info .type-flag {
+      font-family: var(--font-code);
+      font-size: 0.68rem;
+      color: var(--accent-cyan);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--cyan);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+    .card-info h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
       color: #fff;
     }
 
-    .card-desc {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
+    .card-info p {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
       flex: 1;
     }
 
-    .tech-tags {
+    /* Interactive Hardware Testbed in Smart Home Card */
+    .interactive-breadboard {
+      background: #06080b;
+      border: 1px solid #1c2432;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.75rem;
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: auto;
-    }
-
-    .tech-tag {
-      background: #19202a;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: #cbd5e1;
-    }
-
-    /* Timeline / Journey Section */
-    .journey-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      margin-bottom: 5rem;
-      position: relative;
-    }
-
-    .journey-controls {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-family: var(--font-code);
+      font-size: 0.75rem;
     }
 
-    .stage-indicator {
-      color: var(--orange);
-      font-weight: bold;
-    }
-
-    .key-hint {
-      color: var(--text-muted);
+    .led-indicator {
       display: flex;
-      gap: 6px;
       align-items: center;
+      gap: 8px;
     }
 
-    .key-btn {
-      background: #1e2632;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 2px 8px;
+    .led-bulb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #252e3b;
+      transition: all 0.2s;
+    }
+
+    .led-bulb.lit {
+      background: var(--accent-orange);
+      box-shadow: 0 0 10px var(--accent-orange);
+    }
+
+    .toggle-wire-btn {
+      background: #141b24;
+      border: 1px solid var(--border-metallic);
+      color: var(--text-dim);
+      padding: 2px 10px;
       border-radius: 4px;
       cursor: pointer;
     }
 
-    .journey-display {
-      min-height: 140px;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      padding: 1rem;
-      background: #090c10;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .journey-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 10px;
-      background: rgba(255, 122, 26, 0.1);
-      border: 1px solid var(--orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--orange);
-      flex-shrink: 0;
-    }
-
-    .journey-info h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.25rem;
+    .toggle-wire-btn:hover {
       color: #fff;
-    }
-
-    .journey-info .year {
-      font-family: var(--font-mono);
-      color: var(--cyan);
-      font-size: 0.8rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .journey-info p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      border-color: var(--accent-cyan);
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 3rem 0;
+      border-top: 1px solid var(--border-subtle);
+      padding: 4rem 2rem;
       text-align: center;
-      font-family: var(--font-mono);
+      font-family: var(--font-code);
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--text-dark);
     }
 
     footer a {
-      color: var(--orange);
+      color: var(--accent-orange);
       text-decoration: none;
     }
 
-    @media (max-width: 868px) {
-      .hero {
+    @media (max-width: 900px) {
+      .hero-container, .about-split, .dial-console {
         grid-template-columns: 1fr;
       }
-      .hero h1 {
-        font-size: 2.2rem;
+      .profile-frame-wrap {
+        position: relative;
+        top: 0;
+        max-width: 320px;
+        margin: 0 auto;
       }
-      .journey-display {
-        flex-direction: column;
-        text-align: center;
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      header {
+        padding: 1rem 1.5rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navbar -->
+  <!-- Ambient Torch Follower -->
+  <div id="torch"></div>
+  <div class="blueprint-grid"></div>
+
+  <!-- Top Nav Bar -->
   <header>
-    <div class="brand">
-      <i data-lucide="cpu" style="width: 20px; height: 20px;"></i>
-      PARSA.SAMIMI <span>// polymath</span>
+    <div class="brand-mark">
+      <div class="dot-pulse"></div>
+      PARSA.SAMIMI <span style="color: var(--text-dark);">//</span> <span style="color: var(--accent-orange);">MAKER</span>
     </div>
     <nav>
       <a href="#about">About</a>
-      <a href="#projects">Built & Now</a>
-      <a href="#journey">Journey</a>
+      <a href="#projects">Hardware & AI</a>
+      <a href="#timeline">Chronicle</a>
       <a href="#contact">Contact</a>
+      <a href="mailto:parsasamimi512@gmail.com" class="cv-pill">Get in Touch</a>
     </nav>
   </header>
 
-  <main class="container">
-    
-    <!-- Hero Section -->
-    <section class="hero" id="about">
+  <main>
+
+    <!-- Hero / Live Hardware Sim Section -->
+    <section class="hero-container">
       <div>
-        <div class="hero-badge">
-          <div class="dot"></div>
-          AVAILABLE FOR CRAZY IDEAS & RESEARCH
+        <div class="hero-meta">
+          <i data-lucide="radio" style="width: 14px; height: 14px;"></i>
+          AUTONOMOUS ROBOTICS • THERMAL • AI VIBE-CODING
         </div>
-        <h1>Hi, I'm <span class="highlight">Parsa</span>.</h1>
-        <p class="hero-tagline">
-          Mechanical Engineer by degree, Maker & Polymath by passion. I vibe-code with AI, weld chassis, build smart hubs, and love turning abstract problems into physical realities.
+        <h1 class="hero-title">
+          If you know why,<br>
+          <span>you'll build the how.</span>
+        </h1>
+
+        <div class="hero-philosophy">
+          <span class="fa-quote">"چراشو که بفهمی چطورش میاد..."</span>
+          <span class="en-sub">// From stripping car engines to neural agents & custom welding.</span>
+        </div>
+
+        <p class="hero-desc">
+          I'm a Mechanical Engineer turned Polymath Builder. I treat software, electronics, and mechanical assemblies as one unified playground. Give me an LLM, a soldering iron, or an angle grinder, and I'll materialize the prototype.
         </p>
 
-        <div class="quote-box">
-          // core philosophy<br>
-          <strong>"چراشو که بفهمی چطورش میاد..."</strong><br>
-          <span style="opacity: 0.7; font-size: 0.75rem;">If you know the WHY, you'll figure out the HOW.</span>
-        </div>
-
-        <div class="btn-group">
-          <a href="#projects" class="btn btn-primary">
-            <i data-lucide="wrench" style="width: 16px;"></i> Explore My Lab
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="#projects" class="cv-pill" style="background: var(--accent-orange); color: #000; font-weight: 700; border-color: var(--accent-orange);">
+            Inspect Build Logs
           </a>
-          <a href="https://github.com/samstone512" target="_blank" class="btn btn-secondary">
-            <i data-lucide="github" style="width: 16px;"></i> GitHub Profile
+          <a href="https://www.youtube.com/@Parsa_Samimi" target="_blank" class="cv-pill" style="display: flex; align-items: center; gap: 6px;">
+            <i data-lucide="youtube" style="width: 14px; color: #ff3333;"></i> YouTube Channel
           </a>
-          <a href="https://www.youtube.com/@Parsa_Samimi" target="_blank" class="btn btn-secondary">
-            <i data-lucide="youtube" style="width: 16px; color: #ff4d4d;"></i> YouTube
+          <a href="https://github.com/samstone512" target="_blank" class="cv-pill">
+            GitHub
           </a>
         </div>
       </div>
 
-      <!-- Interactive Mechanical SEA Joint Sim -->
-      <div class="sim-card">
-        <div class="sim-header">
-          <span>SERIES ELASTIC ACTUATOR (SEA) SIM</span>
-          <span class="live-tag"><i data-lucide="activity" style="width: 14px;"></i> Interactive</span>
+      <!-- Real-time Mechanical SEA Joint Canvas -->
+      <div class="mechanism-pod">
+        <div class="pod-top">
+          <span>SERIES ELASTIC ACTUATOR [SEA]</span>
+          <span class="badge">DRAG TO ARTICULATE</span>
         </div>
-        <canvas id="seaCanvas"></canvas>
-        <div class="sim-controls">
-          <div class="sim-row">
-            <span>KNEE ANGLE (θ):</span>
-            <span class="val" id="angleVal">45°</span>
+        <canvas id="cadCanvas"></canvas>
+        <div class="telemetry-grid">
+          <div class="telemetry-item">
+            <span class="label">KNEE ANGLE (θ)</span>
+            <span class="value" id="dispAngle">52.4°</span>
           </div>
-          <div class="sim-row">
-            <span>SPRING DEFLECTION (Δx):</span>
-            <span class="val" id="defVal">12.4 mm</span>
+          <div class="telemetry-item">
+            <span class="label">SPRING LOAD (SEA)</span>
+            <span class="value" id="dispSpring">14.2 mm</span>
           </div>
-          <div class="sim-row">
-            <span>ESTIMATED ASSIST TORQUE:</span>
-            <span class="val" id="torqueVal">18.6 Nm</span>
+          <div class="telemetry-item">
+            <span class="label">ASSIST TORQUE</span>
+            <span class="value" id="dispTorque">21.3 Nm</span>
           </div>
-          <div style="font-size: 0.65rem; color: #556577; margin-top: 4px;">
-            * Click & drag inside canvas to simulate exoskeleton joint load
+          <div class="telemetry-item">
+            <span class="label">CONTROL MODE</span>
+            <span class="value" style="color: var(--accent-cyan);">FUZZY FEEDBACK</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects">
-      <div class="section-title">
-        <span class="slash">//</span> BUILT & IN-PROGRESS
-      </div>
+    <!-- ABOUT SECTION (Full Bijan-style layout with Your Story) -->
+    <section id="about" style="margin-bottom: 7rem;">
+      <h2 class="section-header">About<span class="period">.</span></h2>
+      
+      <div class="about-split">
+        <!-- Photo Frame Placeholder -->
+        <div class="profile-frame-wrap">
+          <div class="profile-frame">
+            <div class="upload-hint">
+              <i data-lucide="camera" style="width: 36px; height: 36px;"></i>
+              <div style="font-weight: 600; color: #fff; margin-bottom: 4px;">Photo Slot</div>
+              <div style="font-size: 0.7rem; color: var(--text-dark);">Upload your portrait here</div>
+            </div>
+            <!-- If you upload photo: <img src="your-photo.jpg" alt="Parsa Samimi" style="display: block;"> -->
+          </div>
+        </div>
 
-      <!-- Filter Tabs -->
-      <div class="filter-tabs">
-        <button class="tab-btn active" onclick="filterProjects('all')">All Work</button>
-        <button class="tab-btn" onclick="filterProjects('hardware')">Hardware & Tinkering</button>
-        <button class="tab-btn" onclick="filterProjects('software')">AI & Software</button>
-        <button class="tab-btn" onclick="filterProjects('media')">Media & Video</button>
-        <button class="tab-btn" onclick="filterProjects('academic')">Academic & Research</button>
+        <!-- Bio & Narrative -->
+        <div class="about-content">
+          <p>
+            I’m Parsa. I’ve always lived at the intersection of extreme curiosity and hands-on tinkering. I have the nerd drive of Sheldon, the reckless maker audacity of Rick Sanchez, and the urge to build personal exoskeletons and smart hubs like Tony Stark.
+          </p>
+          <p>
+            I don’t just write software or calculate mechanical tolerances on paper. If a camera sensor breaks down, I tear it apart and fix it. If my PC’s GPU runs hot under load, I fabricate a custom thermoelectric Peltier cooler with welded chassis mounts. If my car’s brake pads are worn, I swap them myself in the driveway.
+          </p>
+          <p>
+            I call my software development <strong>"Vibe Coding"</strong>: leveraging modern AI architectures and LLMs to rapidly iterate, prototype, and bridge Python, microcontrollers (ESP32/Arduino), and databases into working appliances. On top of building physical machines, I spent years behind cinema cameras, directing and editing television documentaries and children's broadcasts, and I currently run a YouTube channel focused on deep thinking and self-development.
+          </p>
+
+          <h3>Education</h3>
+          <ul class="bullet-list">
+            <li>
+              <strong>B.S. Mechanical Engineering</strong> — Shahrood University of Technology (2015 – 2020)
+              <br><span style="font-size: 0.8rem; color: var(--text-dark);">Ranked top 12% in National Entrance Exam • Head Teaching Assistant for Dynamics, Solid Mechanics & Machine Elements.</span>
+            </li>
+            <li>
+              <strong>M.S. Applied Mechanical Design</strong> — K. N. Toosi University of Technology (2021)
+              <br><span style="font-size: 0.8rem; color: var(--text-dark);">Proposal on flexible piezoelectric energy harvesting for cardiac implants • Stepped aside to conquer cancer & rebuild personal resilience.</span>
+            </li>
+          </ul>
+
+          <h3>Skills & Tools</h3>
+          <div class="skills-cluster">
+            <span class="skill-capsule">Python (AI / Bots)</span>
+            <span class="skill-capsule">C / C++ (ESP32 / Arduino)</span>
+            <span class="skill-capsule">SolidWorks</span>
+            <span class="skill-capsule">MATLAB & Simulink</span>
+            <span class="skill-capsule">CATIA</span>
+            <span class="skill-capsule">Abaqus & COMSOL</span>
+            <span class="skill-capsule">DaVinci Resolve</span>
+            <span class="skill-capsule">Premiere & After Effects</span>
+            <span class="skill-capsule">Custom TIG/MIG Modding</span>
+            <span class="skill-capsule">Hardware Reverse Engineering</span>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- WW2 ARTILLERY MECHANICAL DIAL / CHRONICLE -->
+    <section id="timeline">
+      <h2 class="section-header">The Chronicle<span class="period">.</span></h2>
+      <div class="vintage-dial-wrap">
+        <div class="dial-console">
+          
+          <!-- Rotary Stepper Dial -->
+          <div class="rotary-mechanism">
+            <div class="turret-dial" id="turretWheel">
+              <div class="dial-center-cap" id="dialDegree">00°</div>
+            </div>
+            <div class="dial-nav-triggers">
+              <button class="mech-crank-btn" onclick="stepTimeline(-1)">
+                <i data-lucide="rotate-ccw" style="width: 14px;"></i> PREV
+              </button>
+              <button class="mech-crank-btn" onclick="stepTimeline(1)">
+                NEXT <i data-lucide="rotate-cw" style="width: 14px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Target Telemetry / Event Display -->
+          <div class="chronicle-view">
+            <div class="stage-tag" id="stageTag">SECTOR 01 // 2017</div>
+            <h4 id="stageTitle">Hydro-Rocketry & Aerodynamic Curiosity</h4>
+            <p id="stageStory">
+              Awarded 2nd place in national water rocket competition at Semnan University. Sparked my obsession with flight dynamics, pneumatic pressure, and rapid physical fabrication.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILT PROJECTS & HARDWARE MODS -->
+    <section id="projects">
+      <h2 class="section-header">Engineered Lab<span class="period">.</span></h2>
 
       <div class="project-grid">
 
-        <!-- 1. Exoskeleton -->
-        <div class="project-card" data-category="hardware academic">
-          <div class="img-placeholder">
-            <i data-lucide="image" style="width: 32px; height: 32px;"></i>
-            <span>[ Square Photo Placeholder ]</span>
-            <span class="dim">Replace with Exoskeleton photo (1:1)</span>
+        <!-- Card 1: Exoskeleton -->
+        <div class="tech-card">
+          <div class="circuit-wire"></div>
+          <div class="card-square-media">
+            <i data-lucide="crosshair" style="width: 32px; height: 32px;"></i>
+            <span class="hint">[ Photo Placeholder 1:1 ]</span>
+            <span class="spec">Knee Exoskeleton Prototype Rig</span>
           </div>
-          <div class="card-body">
-            <span class="card-badge">Completed • Research</span>
-            <h3 class="card-title">Knee Exoskeleton Robot</h3>
-            <p class="card-desc">
-              Designed and manufactured an assistive knee exoskeleton with series elastic actuator (SEA) and fuzzy feedback control. Published in MME Journal.
+          <div class="card-info">
+            <span class="type-flag">Robotics & Research</span>
+            <h4>Knee Exoskeleton Robot</h4>
+            <p>
+              Engineered a powered rehabilitation knee orthosis with a Series Elastic Actuator (SEA). Derived fuzzy feedback algorithms to assist joint torque. Published in Modares Mech Journal.
             </p>
-            <div class="tech-tags">
-              <span class="tech-tag">SolidWorks</span>
-              <span class="tech-tag">MATLAB/Simulink</span>
-              <span class="tech-tag">Control Theory</span>
-              <span class="tech-tag">Fabrication</span>
+            <div class="skills-cluster">
+              <span class="skill-capsule">SolidWorks</span>
+              <span class="skill-capsule">Fuzzy Logic</span>
+              <span class="skill-capsule">Spring Mechanics</span>
             </div>
           </div>
         </div>
 
-        <!-- 2. Second Brain AI -->
-        <div class="project-card" data-category="software">
-          <div class="img-placeholder">
-            <i data-lucide="brain-circuit" style="width: 32px; height: 32px;"></i>
-            <span>[ Square Photo Placeholder ]</span>
-            <span class="dim">Replace with SecondBrain architecture/screenshot</span>
+        <!-- Card 2: Custom TEC GPU Booster -->
+        <div class="tech-card">
+          <div class="circuit-wire"></div>
+          <div class="card-square-media">
+            <i data-lucide="flame" style="width: 32px; height: 32px;"></i>
+            <span class="hint">[ Photo Placeholder 1:1 ]</span>
+            <span class="spec">TEC Peltier Sub-Ambient GPU Mod</span>
           </div>
-          <div class="card-body">
-            <span class="card-badge" style="color: var(--orange);">In Progress • Active</span>
-            <h3 class="card-title">Second-Brain AI Bot</h3>
-            <p class="card-desc">
-              Personal intelligent assistant bot connecting AI models with Notion & vector databases to auto-categorize bills, images, notes, and tasks.
+          <div class="card-info">
+            <span class="type-flag">Hardware Modding</span>
+            <h4>TEC Sub-Zero GPU Booster</h4>
+            <p>
+              Modified legacy GPU cooling by fabricating a Peltier thermoelectric cooling sandwich. Involves metal milling, welded chassis brackets, and condensation insulation.
             </p>
-            <div class="tech-tags">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Telegram API</span>
-              <span class="tech-tag">Notion API</span>
-              <span class="tech-tag">LLMs</span>
+            <div class="skills-cluster">
+              <span class="skill-capsule">Thermodynamics</span>
+              <span class="skill-capsule">Welding & Milling</span>
+              <span class="skill-capsule">Electronics</span>
             </div>
           </div>
         </div>
 
-        <!-- 3. TEC GPU Cooling Booster -->
-        <div class="project-card" data-category="hardware">
-          <div class="img-placeholder">
+        <!-- Card 3: Cyberpunk Smart Home Hub (with interactive breadboard demo) -->
+        <div class="tech-card">
+          <div class="circuit-wire"></div>
+          <div class="card-square-media">
             <i data-lucide="cpu" style="width: 32px; height: 32px;"></i>
-            <span>[ Square Photo Placeholder ]</span>
-            <span class="dim">Replace with TEC Mod / GPU Rig photo</span>
+            <span class="hint">[ Photo Placeholder 1:1 ]</span>
+            <span class="spec">ESP32 Cyberpunk Controller Hub</span>
           </div>
-          <div class="card-body">
-            <span class="card-badge">Hardware Mod</span>
-            <h3 class="card-title">Custom TEC GPU Cooler</h3>
-            <p class="card-desc">
-              Built a Peltier thermoelectric cooling (TEC) booster for desktop GPU. Included custom metal cutting, structural welding, and heat-sink thermal balancing.
-            </p>
-            <div class="tech-tags">
-              <span class="tech-tag">Thermal Eng</span>
-              <span class="tech-tag">Welding</span>
-              <span class="tech-tag">Electronics</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Cyberpunk Smart Home Hub -->
-        <div class="project-card" data-category="hardware software">
-          <div class="img-placeholder">
-            <i data-lucide="home" style="width: 32px; height: 32px;"></i>
-            <span>[ Square Photo Placeholder ]</span>
-            <span class="dim">Replace with Cyberpunk Hub photo</span>
-          </div>
-          <div class="card-body">
-            <span class="card-badge">Completed</span>
-            <h3 class="card-title">Cyberpunk-SmartHome-Hub</h3>
-            <p class="card-desc">
-              ESP32 & Arduino-based decentralized room automation system with retro cyberpunk ambient controls, sensor arrays, and C++ firmware.
-            </p>
-            <div class="tech-tags">
-              <span class="tech-tag">ESP32</span>
-              <span class="tech-tag">C++</span>
-              <span class="tech-tag">IoT</span>
-              <span class="tech-tag">Sensors</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. YouTube & Media Production -->
-        <div class="project-card" data-category="media">
-          <div class="img-placeholder">
-            <i data-lucide="video" style="width: 32px; height: 32px;"></i>
-            <span>[ Square Photo Placeholder ]</span>
-            <span class="dim">Replace with YouTube Channel Banner / Rig</span>
-          </div>
-          <div class="card-body">
-            <span class="card-badge" style="color: var(--orange);">Ongoing</span>
-            <h3 class="card-title">Deep Thinking & Self-Dev Channel</h3>
-            <p class="card-desc">
-              Independent video creator producing challenging philosophical & self-improvement content. Years of experience in broadcast camera work (TV documentary "Bzan Berim").
-            </p>
-            <div class="tech-tags">
-              <span class="tech-tag">Premiere Pro</span>
-              <span class="tech-tag">DaVinci Resolve</span>
-              <span class="tech-tag">Cinematography</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. Compact Ozone Generator -->
-        <div class="project-card" data-category="hardware">
-          <div class="img-placeholder">
-            <i data-lucide="zap" style="width: 32px; height: 32px;"></i>
-            <span>[ Square Photo Placeholder ]</span>
-            <span class="dim">Replace with Ozone Generator photo</span>
-          </div>
-          <div class="card-body">
-            <span class="card-badge">Maker Prototype</span>
-            <h3 class="card-title">Portable Ozone Generator</h3>
-            <p class="card-desc">
-              Battery-powered high-voltage converter applying rapid electrical charge to air for sterilization and heavy odor elimination in compact spaces.
-            </p>
-            <div class="tech-tags">
-              <span class="tech-tag">High Voltage</span>
-              <span class="tech-tag">Li-ion</span>
-              <span class="tech-tag">Hardware</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Interactive Journey Section -->
-    <section id="journey">
-      <div class="section-title">
-        <span class="slash">//</span> THE JOURNEY
-      </div>
-
-      <div class="journey-box">
-        <div class="journey-controls">
-          <div>STAGE <span id="stageNum" class="stage-indicator">01 / 06</span></div>
-          <div class="key-hint">
-            <button class="key-btn" onclick="prevStage()">←</button>
-            <button class="key-btn" onclick="nextStage()">→</button>
-            <span>OR USE ARROW KEYS</span>
-          </div>
-        </div>
-
-        <div class="journey-display">
-          <div class="journey-icon" id="journeyIcon">
-            <i data-lucide="rocket" style="width: 28px; height: 28px;"></i>
-          </div>
-          <div class="journey-info">
-            <div class="year" id="journeyYear">2017</div>
-            <h3 id="journeyTitle">First Steps in Engineering & Water Rockets</h3>
-            <p id="journeyDesc">Won 2nd place in water rocket competition at Semnan University. Discovered the obsession with aerodynamics and mechanical experimentation.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Socials -->
-    <section id="contact" style="text-align: center; margin-bottom: 4rem;">
-      <div class="section-title" style="justify-content: center;">
-        <span class="slash">//</span> LET'S BUILD SOMETHING
-      </div>
-      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">
-        Got a challenging robotics problem, an AI bot idea, or just want to geek out over mechanical teardowns? Reach out!
-      </p>
-      <div class="btn-group" style="justify-content: center;">
-        <a href="mailto:parsasamimi512@gmail.com" class="btn btn-primary">
-          <i data-lucide="mail" style="width: 16px;"></i> parsasamimi512@gmail.com
-        </a>
-        <a href="https://www.linkedin.com/in/parsa-samimi-647977254/" target="_blank" class="btn btn-secondary">
-          <i data-lucide="linkedin" style="width: 16px;"></i> LinkedIn
-        </a>
-        <a href="https://t.me/parsa_samimi" target="_blank" class="btn btn-secondary">
-          <i data-lucide="send" style="width: 16px;"></i> Telegram
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>© 2026 Parsa Samimi • Built with Curiosity & Vibe Coding • Hosted on GitHub Pages</p>
-  </footer>
-
-  <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
-
-    // ----------------------------------------------------
-    // Interactive SEA (Series Elastic Actuator) Canvas
-    // ----------------------------------------------------
-    const canvas = document.getElementById('seaCanvas');
-    const ctx = canvas.getContext('2d');
-    let width, height;
-
-    function resizeCanvas() {
-      width = canvas.parentElement.clientWidth - 40;
-      height = 240;
-      canvas.width = width;
-      canvas.height = height;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    let jointAngle = 45; // degrees
-    let isDragging = false;
-
-    function drawSEA() {
-      ctx.clearRect(0, 0, width, height);
-      
-      const originX = width * 0.35;
-      const originY = height * 0.75;
-      const length1 = 80;
-      const length2 = 90;
-
-      // Draw Thigh Link
-      ctx.strokeStyle = '#2a3547';
-      ctx.lineWidth = 10;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(originX - 40, originY - 100);
-      ctx.lineTo(originX, originY);
-      ctx.stroke();
-
-      // Knee Joint Pivot
-      ctx.fillStyle = '#ff7a1a';
-      ctx.beginPath();
-      ctx.arc(originX, originY, 9, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Shin Link (Dynamic Angle)
-      const rad = (jointAngle * Math.PI) / 180;
-      const kneeEndX = originX + length2 * Math.sin(rad);
-      const kneeEndY = originY + length2 * Math.cos(rad);
-
-      ctx.strokeStyle = '#00f0ff';
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(originX, originY);
-      ctx.lineTo(kneeEndX, kneeEndY);
-      ctx.stroke();
-
-      // Series Spring visual representation
-      ctx.strokeStyle = '#ff7a1a';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      const springStartX = originX - 25;
-      const springStartY = originY - 40;
-      ctx.moveTo(springStartX, springStartY);
-      
-      const coils = 6;
-      const springLength = Math.hypot(kneeEndX - springStartX, kneeEndY - springStartY) * 0.55;
-      for (let i = 0; i <= coils; i++) {
-        const t = i / coils;
-        const x = springStartX + (kneeEndX - springStartX) * t * 0.6 + (i % 2 === 0 ? 8 : -8);
-        const y = springStartY + (kneeEndY - springStartY) * t * 0.6;
-        ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // End Effector Dot
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(kneeEndX, kneeEndY, 6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    drawSEA();
-
-    function updateSimulation(e) {
-      const rect = canvas.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
-      
-      const originX = width * 0.35;
-      const originY = height * 0.75;
-      
-      let angle = Math.atan2(mouseX - originX, mouseY - originY) * (180 / Math.PI);
-      angle = Math.max(15, Math.min(105, angle));
-      jointAngle = angle;
-
-      // Update text values
-      document.getElementById('angleVal').innerText = jointAngle.toFixed(1) + '°';
-      const deflection = (Math.abs(jointAngle - 30) * 0.35).toFixed(1);
-      document.getElementById('defVal').innerText = deflection + ' mm';
-      const torque = (deflection * 1.5).toFixed(1);
-      document.getElementById('torqueVal').innerText = torque + ' Nm';
-
-      drawSEA();
-    }
-
-    canvas.addEventListener('mousedown', (e) => { isDragging = true; updateSimulation(e); });
-    window.addEventListener('mouseup', () => { isDragging = false; });
-    canvas.addEventListener('mousemove', (e) => { if (isDragging) updateSimulation(e); });
-
-    // Touch support for mobile
-    canvas.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) {
-        updateSimulation(e.touches[0]);
-      }
-    });
-
-    // ----------------------------------------------------
-    // Project Category Filtering
-    // ----------------------------------------------------
-    function filterProjects(cat) {
-      const cards = document.querySelectorAll('.project-card');
-      const buttons = document.querySelectorAll('.tab-btn');
-
-      buttons.forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
-
-      cards.forEach(card => {
-        const categories = card.getAttribute('data-category');
-        if (cat === 'all' || categories.includes(cat)) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    // ----------------------------------------------------
-    // Journey Timeline Stages
-    // ----------------------------------------------------
-    const stages = [
-      {
-        year: '2015 – 2017',
-        icon: 'rocket',
-        title: 'Entering SUT & First Competitions',
-        desc: 'Started 
+          <div class="card-info">
+            <span class="type-flag">IoT & Firmware</span>
+            <h4>Cyberpunk SmartHome Hub</h4>
+            <p>

@@ -9,12 +9,6 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
-    /* ==========================================================================
-       60 - 30 - 10 CALM PALETTE (Minimal, Spacious, Floating elements)
-       60% Dark Void: #090a0d
-       30% Surface Slate & Muted Type: #949da8, #13161c
-       10% Soft Accent: Ochre Sunset (#d97736) / Subtle Mint (#3dd68c)
-       ========================================================================== */
     :root {
       --bg: #090a0d;
       --card-bg: rgba(255, 255, 255, 0.02);
@@ -23,7 +17,6 @@
       --text-muted: #8b949e;
       --text-faint: #4b525d;
       --accent: #d97736;
-      --accent-soft: rgba(217, 119, 54, 0.12);
       --mint: #3dd68c;
       --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -33,40 +26,40 @@
     html { scroll-behavior: smooth; background: var(--bg); color: var(--text-main); font-family: var(--font-sans); }
     body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 
-    /* FULLSCREEN DYNAMIC NODE CANVAS (Smooth Scroll Depth) */
-    #universe-canvas {
+    /* SPOTLIGHT */
+    .spotlight {
+      position: fixed; top: 0; left: 0;
+      width: 650px; height: 650px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 119, 54, 0.035) 0%, transparent 70%);
+      pointer-events: none; transform: translate(-50%, -50%); z-index: 2;
+    }
+
+    /* BACKGROUND UNIVERSE GRAPH (FIXED & DYNAMIC) */
+    #knowledge-canvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 1;
-      pointer-events: none;
-      transition: filter 0.4s ease;
+      z-index: 1; /* زیر سکشن‌ها یا تعاملی در بازه فرود */
+      transition: opacity 0.15s ease-out;
+      pointer-events: none; /* تا وقتی نرسیده کلیک‌ها به محتوا برود */
     }
-
-    /* MOUSE SPOTLIGHT (Very faint, non-intrusive) */
-    .spotlight {
-      position: fixed;
-      top: 0; left: 0;
-      width: 650px; height: 650px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 119, 54, 0.035) 0%, transparent 70%);
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 2;
+    #knowledge-canvas.interactive {
+      pointer-events: auto;
+      cursor: grab;
+    }
+    #knowledge-canvas.interactive:active {
+      cursor: grabbing;
     }
 
     /* NAV */
     nav {
-      position: fixed;
-      top: 0; left: 0; width: 100%;
+      position: fixed; top: 0; left: 0; width: 100%;
       padding: 24px 5vw;
       display: flex; justify-content: space-between; align-items: center;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(9, 10, 13, 0.55);
+      z-index: 100; backdrop-filter: blur(12px);
+      background: rgba(9, 10, 13, 0.65);
       border-bottom: 1px solid rgba(255,255,255,0.03);
     }
     .nav-brand { font-weight: 600; color: var(--text-main); text-decoration: none; font-size: 1.05rem; }
@@ -75,7 +68,7 @@
     .nav-links a:hover { color: var(--text-main); }
     .cv-pill { border: 1px solid rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; }
 
-    /* LAYOUT & AIRY SECTIONS */
+    /* SECTIONS */
     main { position: relative; z-index: 10; }
     section {
       min-height: 100vh;
@@ -85,6 +78,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      position: relative;
     }
 
     h2.section-title {
@@ -97,181 +91,124 @@
     /* HERO */
     .hero { text-align: center; align-items: center; }
     .hero-greeting { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-faint); margin-bottom: 14px; letter-spacing: 0.12em; }
-    .hero-name {
-      font-size: clamp(3.2rem, 7vw, 5.2rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      margin-bottom: 16px;
-    }
+    .hero-name { font-size: clamp(3.2rem, 7vw, 5.2rem); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 16px; }
     .hero-type-container {
-      font-family: var(--font-mono);
-      font-size: clamp(1.05rem, 2vw, 1.35rem);
-      color: var(--accent);
-      min-height: 2em;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 36px;
+      font-family: var(--font-mono); font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--accent); min-height: 2em; display: flex; align-items: center; justify-content: center; margin-bottom: 36px;
     }
     .cursor { display: inline-block; width: 8px; height: 1.2em; background: var(--accent); margin-left: 6px; animation: blink 1s step-end infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-
     .hero-cta { display: flex; gap: 14px; }
-    .btn {
-      padding: 12px 24px;
-      border-radius: 9999px;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
+    .btn { padding: 12px 24px; border-radius: 9999px; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; cursor: pointer; }
     .btn-solid { background: #161920; border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); }
     .btn-solid:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
     .btn-text { color: var(--text-muted); background: transparent; }
     .btn-text:hover { color: var(--text-main); }
 
-    /* ABOUT (Floating structure like Bijan) */
-    .about-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 56px;
-      align-items: start;
-    }
+    /* ABOUT */
+    .about-layout { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
     .about-img-box {
-      aspect-ratio: 3/4;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--card-border);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center;
-      color: var(--text-faint);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      padding: 16px;
+      aspect-ratio: 3/4; border-radius: 18px; background: rgba(9, 10, 13, 0.7);
+      border: 1px solid var(--card-border); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: var(--text-faint); font-family: var(--font-mono); font-size: 0.8rem; padding: 16px;
+      backdrop-filter: blur(8px);
     }
-    .about-img-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
-    .about-text p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.8;
-      margin-bottom: 22px;
-    }
+    .about-text p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 22px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
     .about-text strong { color: var(--text-main); font-weight: 500; }
     .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .skill-tag {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 5px 12px;
-      border-radius: 9999px;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--card-border);
-      color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 0.78rem; padding: 5px 12px; border-radius: 9999px;
+      background: rgba(14, 16, 22, 0.7); border: 1px solid var(--card-border); color: var(--text-muted);
+      backdrop-filter: blur(6px);
     }
 
-    /* NOW CARDS (Bijan's 2x3 Grid style, no heavy boxes) */
-    .now-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+    /* THE LANDING DOCK (بین About و Now) */
+    .graph-dock {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      pointer-events: none; /* خود سکشن مانع لمس گراف زیرش نشود */
     }
+    .dock-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: rgba(16, 19, 25, 0.65);
+      border: 1px solid rgba(217, 119, 54, 0.25);
+      padding: 8px 18px;
+      border-radius: 30px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 12px;
+    }
+    .dock-indicator::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .dock-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .dock-hint {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-faint);
+    }
+
+    /* NOW (مینیمال و معلق شبیه کد بیژن) */
+    .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .now-card {
-      background: var(--card-bg);
+      background: rgba(12, 14, 18, 0.75);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 24px;
-      transition: border-color 0.25s, transform 0.25s;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s;
     }
     .now-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-3px); }
     .now-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--mint);
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--mint); margin-bottom: 14px;
     }
     .now-status::before { content:''; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); }
     .now-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
     .now-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
 
-    /* JOURNEY RETRO STAGE (Pixel Canvas + Jump Fox) */
-    .journey-box {
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      padding: 32px;
-      background: rgba(12, 14, 18, 0.5);
-    }
-    .journey-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-faint);
-      margin-bottom: 20px;
-    }
+    /* JOURNEY */
+    .journey-box { border: 1px solid var(--card-border); border-radius: 18px; padding: 32px; background: rgba(12, 14, 18, 0.75); backdrop-filter: blur(12px); }
+    .journey-header { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-faint); margin-bottom: 20px; }
     .journey-meters { display: flex; gap: 4px; }
     .jmeter { width: 14px; height: 7px; background: rgba(255,255,255,0.06); border-radius: 2px; }
     .jmeter.active { background: var(--accent); }
-
-    #fox-canvas {
-      width: 100%;
-      height: 90px;
-      display: block;
-      margin-bottom: 20px;
-    }
-
+    #fox-canvas { width: 100%; height: 90px; display: block; margin-bottom: 20px; }
     .journey-terminal {
-      min-height: 72px;
-      background: rgba(0,0,0,0.3);
-      border: 1px solid rgba(255,255,255,0.04);
-      border-radius: 10px;
-      padding: 18px 20px;
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      color: var(--text-main);
-      display: flex; align-items: center;
+      min-height: 72px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 10px; padding: 18px 20px; font-family: var(--font-mono); font-size: 0.92rem; color: var(--text-main); display: flex; align-items: center;
     }
-
-    .journey-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 22px;
-    }
+    .journey-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
     .jbtn {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: var(--text-muted);
-      padding: 8px 18px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
+      font-family: var(--font-mono); font-size: 0.78rem; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); padding: 8px 18px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
     }
     .jbtn:hover { color: var(--text-main); border-color: var(--accent); }
 
-    /* CONTACT / TALK */
-    .contact-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      margin-top: 20px;
-    }
+    /* CONTACT */
+    .contact-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.9rem; margin-top: 20px; background: rgba(12, 14, 18, 0.7); backdrop-filter: blur(10px); }
     .contact-table tr { border-bottom: 1px solid var(--card-border); }
-    .contact-table td { padding: 18px 8px; }
+    .contact-table td { padding: 18px 12px; }
     .contact-table td.label { color: var(--text-faint); width: 140px; font-size: 0.78rem; text-transform: uppercase; }
     .contact-table a { color: var(--text-main); text-decoration: none; }
     .contact-table a:hover { color: var(--accent); }
 
-    footer {
-      text-align: center;
-      padding: 40px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-faint);
-    }
+    footer { text-align: center; padding: 40px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-faint); position: relative; z-index: 10; }
 
     @media (max-width: 768px) {
       .about-layout { grid-template-columns: 1fr; }
@@ -283,13 +220,14 @@
 
   <div class="spotlight" id="spotlight"></div>
 
-  <!-- PERSISTENT OBSIDIAN KNOWLEDGE UNIVERSE (Canvas) -->
-  <canvas id="universe-canvas"></canvas>
+  <!-- FIXED KNOWLEDGE UNIVERSE (سفینه فضایی شناور) -->
+  <canvas id="knowledge-canvas"></canvas>
 
   <nav>
     <a href="#home" class="nav-brand">Parsa Samimi</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
+      <li><a href="#graph-dock">Graph</a></li>
       <li><a href="#now">Now</a></li>
       <li><a href="#journey">Journey</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -302,14 +240,12 @@
     <section class="hero" id="home">
       <div class="hero-greeting">HI, I'M</div>
       <h1 class="hero-name">Parsa Samimi</h1>
-      
       <div class="hero-type-container">
         <span id="type-target"></span>
         <span class="cursor"></span>
       </div>
-
       <div class="hero-cta">
-        <a href="#now" class="btn btn-solid">What I'm doing now &rarr;</a>
+        <a href="#graph-dock" class="btn btn-solid">Explore Cosmos &rarr;</a>
         <a href="#contact" class="btn btn-text">Get in touch</a>
       </div>
     </section>
@@ -319,8 +255,6 @@
       <h2 class="section-title">About.</h2>
       <div class="about-layout">
         <div class="about-img-box">
-          <!-- Put your image file inside your repository e.g. "assets/parsa.jpg" and set src below -->
-          <!-- <img src="assets/parsa.jpg" alt="Parsa Samimi"> -->
           <span>[ Parsa's Photo ]<br>3:4 Ratio</span>
         </div>
         <div class="about-text">
@@ -336,13 +270,19 @@
             <span class="skill-tag">Python & AI</span>
             <span class="skill-tag">Systems Design</span>
             <span class="skill-tag">DaVinci / Premiere</span>
-            <span class="skill-tag">Rapid Hardware Prototyping</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- NOW (Bijan's 6 Cards Model) -->
+    <!-- GRAPH DOCK (فضای اختصاصی بین About و Now برای نشستن کامل سفینه) -->
+    <section id="graph-dock" class="graph-dock">
+      <div class="dock-indicator">ORBITAL DOCKING POINT</div>
+      <h2 class="dock-title">Knowledge Architecture</h2>
+      <p class="dock-hint">● Drag nodes to interact &bull; Click YouTube node to launch channel</p>
+    </section>
+
+    <!-- NOW -->
     <section id="now">
       <h2 class="section-title">Now.</h2>
       <div class="now-grid">
@@ -351,31 +291,26 @@
           <div class="now-title">Multimodal Second Brain</div>
           <div class="now-desc">Developing a unified, lightweight local retrieval AI connecting Notion, PDFs, and multimodal knowledge graphs.</div>
         </div>
-
         <div class="now-card">
           <div class="now-status">Prototyping</div>
           <div class="now-title">Hardware & Thermal Modding</div>
           <div class="now-desc">Custom Peltier thermoelectric boosters and structural metal fabrication for extreme heat dissipation.</div>
         </div>
-
         <div class="now-card">
           <div class="now-status">Production</div>
           <div class="now-title">YouTube & Science Media</div>
           <div class="now-desc">Filming and editing engineering challenges on @Parsa_Samimi focusing on first-principles reasoning.</div>
         </div>
-
         <div class="now-card">
           <div class="now-status">Building</div>
           <div class="now-title">Home Automation & IoT</div>
           <div class="now-desc">Designing custom ESP32/Arduino distributed sensor clusters for automated physical environments.</div>
         </div>
-
         <div class="now-card">
           <div class="now-status">Exploring</div>
           <div class="now-title">Automotive Mechanics</div>
           <div class="now-desc">Hands-on vehicle component overhauls, engine teardowns, and mechanical structural tuning.</div>
         </div>
-
         <div class="now-card">
           <div class="now-status">Reading</div>
           <div class="now-title">Polymath Thinking & Systems</div>
@@ -400,23 +335,19 @@
           </div>
           <span id="j-year">YEAR 2016</span>
         </div>
-
-        <!-- Fox Jumping Track (Native HTML5 Canvas) -->
         <canvas id="fox-canvas"></canvas>
-
         <div class="journey-terminal">
           <span id="j-log"></span>
         </div>
-
         <div class="journey-actions">
           <button class="jbtn" id="btn-prev">&larr; PREV</button>
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-faint);">CLICK OR USE KEYS</span>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-faint);">CLICK TO JUMP</span>
           <button class="jbtn" id="btn-next">NEXT &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- LET'S TALK -->
+    <!-- CONTACT -->
     <section id="contact">
       <h2 class="section-title" style="font-size: 2.6rem;">Let's talk.</h2>
       <table class="contact-table">
@@ -445,18 +376,14 @@
   </footer>
 
   <script>
-    /* ==========================================================================
-       1. SPOTLIGHT EFFECT
-       ========================================================================== */
+    /* 1. SPOTLIGHT */
     const spotlight = document.getElementById('spotlight');
     window.addEventListener('mousemove', e => {
       spotlight.style.left = `${e.clientX}px`;
       spotlight.style.top = `${e.clientY}px`;
     });
 
-    /* ==========================================================================
-       2. TYPEWRITER (HERO SUBTITLE)
-       ========================================================================== */
+    /* 2. TYPEWRITER */
     const roles = [
       "Polymath & Full-Stack Builder",
       "Mechanical & Electronics Explorer",
@@ -482,110 +409,175 @@
     }
     runTypewriter();
 
-    /* ==========================================================================
-       3. 3D OBSIDIAN KNOWLEDGE GRAPH (Dynamic Scroll-depth zoom)
-       ========================================================================== */
-    const uCanvas = document.getElementById('universe-canvas');
-    const uCtx = uCanvas.getContext('2d');
-    let width, height;
+    /* 3. FLUID BACKGROUND KNOWLEDGE GRAPH WITH SPACESHIP DOCKING PHYSICS */
+    const gCanvas = document.getElementById('knowledge-canvas');
+    const gCtx = gCanvas.getContext('2d');
+    let gWidth, gHeight;
 
-    function resizeUniverse() {
-      width = uCanvas.width = window.innerWidth;
-      height = uCanvas.height = window.innerHeight;
+    function resizeGraph() {
+      gWidth = gCanvas.width = window.innerWidth;
+      gHeight = gCanvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeUniverse);
-    resizeUniverse();
+    window.addEventListener('resize', resizeGraph);
+    resizeGraph();
 
-    // 3D Nodes setup
-    const nodes = [
-      { label: 'Parsa Samimi', x: 0, y: 0, z: 0, r: 8, color: '#d97736', core: true },
-      { label: 'Mechanical Eng', x: -160, y: -70, z: 40, r: 6, color: '#8b949e', parent: 0 },
-      { label: 'Electronics & IoT', x: 180, y: -60, z: -30, r: 6, color: '#8b949e', parent: 0 },
-      { label: 'Software & AI', x: -110, y: 140, z: -50, r: 6, color: '#8b949e', parent: 0 },
-      { label: 'Media & YouTube', x: 140, y: 110, z: 60, r: 6, color: '#d97736', parent: 0 },
-      { label: 'DIY & Fabrication', x: 0, y: -160, z: 20, r: 6, color: '#8b949e', parent: 0 },
-      // Sub nodes
-      { label: 'Engine Teardown', x: -250, y: -90, z: 60, r: 4, color: '#4b525d', parent: 1 },
-      { label: 'Peltier GPU Booster', x: 20, y: -240, z: 40, r: 4, color: '#4b525d', parent: 5 },
-      { label: 'ESP32 / Arduino', x: 270, y: -90, z: -40, r: 4, color: '#4b525d', parent: 2 },
-      { label: 'Smart Home Cluster', x: 230, y: 10, z: -60, r: 4, color: '#4b525d', parent: 2 },
-      { label: 'Second Brain AI', x: -180, y: 220, z: -70, r: 5, color: '#3dd68c', parent: 3 },
-      { label: 'DaVinci / Premiere', x: 220, y: 170, z: 80, r: 4, color: '#4b525d', parent: 4 },
-      { label: '@Parsa_Samimi', x: 180, y: 230, z: 100, r: 5, color: '#d97736', parent: 4 }
+    let gNodes = [
+      { id: 'me', label: 'Parsa Samimi', x: 0, y: 0, r: 15, color: '#d97736', type: 'core' },
+      { id: 'mech', label: 'Mechanical Eng', x: -160, y: -90, r: 10, color: '#8b949e', parent: 'me' },
+      { id: 'elec', label: 'Electronics & IoT', x: 170, y: -80, r: 10, color: '#8b949e', parent: 'me' },
+      { id: 'soft', label: 'Software & AI', x: -130, y: 110, r: 10, color: '#8b949e', parent: 'me' },
+      { id: 'media', label: 'Media & YouTube', x: 150, y: 100, r: 12, color: '#d97736', parent: 'me', url: 'https://www.youtube.com/@Parsa_Samimi' },
+      { id: 'diy', label: 'DIY & Fabrication', x: 0, y: -150, r: 10, color: '#8b949e', parent: 'me' },
+      // Leaves
+      { label: 'Engine Teardown', x: -250, y: -130, r: 6, color: '#4b525d', parent: 'mech' },
+      { label: 'Peltier GPU Cooler', x: 0, y: -220, r: 6, color: '#4b525d', parent: 'diy' },
+      { label: 'ESP32 / Arduino', x: 260, y: -120, r: 6, color: '#4b525d', parent: 'elec' },
+      { label: 'Smart Home Cluster', x: 240, y: -20, r: 6, color: '#4b525d', parent: 'elec' },
+      { label: 'Second Brain AI', x: -210, y: 190, r: 8, color: '#3dd68c', parent: 'soft' },
+      { label: 'DaVinci / Premiere', x: 230, y: 170, r: 6, color: '#4b525d', parent: 'media' },
+      { label: '@Parsa_Samimi', x: 190, y: 240, r: 9, color: '#d97736', parent: 'media', url: 'https://www.youtube.com/@Parsa_Samimi' }
     ];
 
-    let rotY = 0, rotX = 0;
-    let targetZoom = 1.0;
-    let currentZoom = 1.0;
+    // Scroll interpolation variables
+    let currentScale = 0.45;
+    let targetScale = 0.45;
+    let currentOpacity = 0.18;
+    let targetOpacity = 0.18;
 
-    window.addEventListener('scroll', () => {
+    function handleScrollGraph() {
       const scrollY = window.scrollY;
-      // Apple-like scroll zoom: starts distant and faint, zooms up and sharpens
-      if (scrollY < 500) {
-        targetZoom = 0.85 + (scrollY / 500) * 0.45;
-        uCanvas.style.opacity = 0.22;
-      } else if (scrollY < 1200) {
-        targetZoom = 1.35;
-        uCanvas.style.opacity = 0.35;
+      const dock = document.getElementById('graph-dock');
+      const about = document.getElementById('about');
+
+      const aboutTop = about.offsetTop;
+      const dockTop = dock.offsetTop;
+      const heroThreshold = aboutTop * 0.5;
+
+      if (scrollY <= heroThreshold) {
+        // ۱. در بخش Hero: دور، کوچک و محو
+        targetScale = 0.45;
+        targetOpacity = 0.18;
+        gCanvas.classList.remove('interactive');
+      } else if (scrollY > heroThreshold && scrollY < dockTop - 100) {
+        // ۲. حرکت از Hero به سمت About و Dock: زوم تدریجی و افزایش وضوح
+        const progress = (scrollY - heroThreshold) / (dockTop - 100 - heroThreshold);
+        targetScale = 0.45 + progress * (1.0 - 0.45);
+        targetOpacity = 0.18 + progress * (1.0 - 0.18);
+        gCanvas.classList.remove('interactive');
       } else {
-        targetZoom = 1.1;
-        uCanvas.style.opacity = 0.18;
+        // ۳. رسیدن به Dock و بعد از آن (حتی رفتن به Now، Journey، Contact):
+        // گراف مثل سفینه فرود آمده و روی scale=1.0 و opacity=1.0 کاملاً ثابت می‌ماند و دیگر دور نمی‌شود!
+        targetScale = 1.0;
+        targetOpacity = 1.0;
+        gCanvas.classList.add('interactive');
+      }
+    }
+
+    window.addEventListener('scroll', handleScrollGraph, { passive: true });
+    handleScrollGraph();
+
+    // Drag and Click Interaction
+    let dragNode = null;
+    let startX = 0, startY = 0;
+    let isDragging = false;
+
+    gCanvas.addEventListener('mousedown', e => {
+      if (!gCanvas.classList.contains('interactive')) return;
+      const rect = gCanvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left - gWidth / 2) / currentScale;
+      const my = (e.clientY - rect.top - gHeight / 2) / currentScale;
+
+      startX = e.clientX;
+      startY = e.clientY;
+      isDragging = false;
+
+      for (let n of gNodes) {
+        if (Math.hypot(n.x - mx, n.y - my) < n.r + 10) {
+          dragNode = n;
+          break;
+        }
       }
     });
 
-    function drawUniverse() {
-      uCtx.clearRect(0, 0, width, height);
-      rotY += 0.002;
-      currentZoom += (targetZoom - currentZoom) * 0.05;
+    window.addEventListener('mousemove', e => {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 5) {
+        isDragging = true;
+      }
+      if (!dragNode) return;
+      const rect = gCanvas.getBoundingClientRect();
+      dragNode.x = (e.clientX - rect.left - gWidth / 2) / currentScale;
+      dragNode.y = (e.clientY - rect.top - gHeight / 2) / currentScale;
+    });
 
-      const fov = 450;
-      const projected = nodes.map(n => {
-        // 3D rotation
-        let x1 = n.x * Math.cos(rotY) - n.z * Math.sin(rotY);
-        let z1 = n.z * Math.cos(rotY) + n.x * Math.sin(rotY);
-        let y1 = n.y;
+    window.addEventListener('mouseup', e => {
+      if (!isDragging && dragNode && dragNode.url) {
+        window.open(dragNode.url, '_blank');
+      }
+      dragNode = null;
+    });
 
-        const scale = (fov / (fov + z1 + 200)) * currentZoom;
-        const px = x1 * scale + width / 2;
-        const py = y1 * scale + height / 2;
-        return { ...n, px, py, scale, z1 };
-      });
+    // Render Loop
+    let time = 0;
+    function renderGraph() {
+      time += 0.015;
 
-      // Draw links
-      uCtx.lineWidth = 1;
-      projected.forEach(n => {
-        if (n.parent !== undefined) {
-          const p = projected[n.parent];
-          uCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-          uCtx.beginPath();
-          uCtx.moveTo(n.px, n.py);
-          uCtx.lineTo(p.px, p.py);
-          uCtx.stroke();
+      // Smooth lerp for scale and opacity
+      currentScale += (targetScale - currentScale) * 0.08;
+      currentOpacity += (targetOpacity - currentOpacity) * 0.08;
+
+      gCtx.clearRect(0, 0, gWidth, gHeight);
+      gCtx.save();
+      gCtx.globalAlpha = currentOpacity;
+      gCtx.translate(gWidth / 2, gHeight / 2);
+      gCtx.scale(currentScale, currentScale);
+
+      // Idle floating vibration when in deep space
+      const floatX = Math.sin(time) * 4 * (1.1 - currentScale);
+      const floatY = Math.cos(time * 0.8) * 4 * (1.1 - currentScale);
+      gCtx.translate(floatX, floatY);
+
+      // Draw Edges
+      gCtx.lineWidth = 1.2;
+      gNodes.forEach(n => {
+        if (n.parent) {
+          const p = gNodes.find(item => item.id === n.parent || item.label === n.parent);
+          if (p) {
+            gCtx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+            gCtx.beginPath();
+            gCtx.moveTo(n.x, n.y);
+            gCtx.lineTo(p.x, p.y);
+            gCtx.stroke();
+          }
         }
       });
 
-      // Draw nodes and text
-      projected.forEach(n => {
-        uCtx.fillStyle = n.color;
-        uCtx.beginPath();
-        uCtx.arc(n.px, n.py, Math.max(1, n.r * n.scale), 0, Math.PI * 2);
-        uCtx.fill();
+      // Draw Nodes
+      gNodes.forEach(n => {
+        gCtx.fillStyle = n.color;
+        gCtx.beginPath();
+        gCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        gCtx.fill();
 
-        if (n.scale > 0.65) {
-          uCtx.font = `${Math.floor(10 * n.scale)}px "JetBrains Mono", monospace`;
-          uCtx.fillStyle = n.core ? '#ffffff' : 'rgba(255, 255, 255, 0.45)';
-          uCtx.textAlign = 'center';
-          uCtx.fillText(n.label, n.px, n.py + (n.r + 12) * n.scale);
+        // Rings for clickable links (YouTube / Channel)
+        if (n.url) {
+          gCtx.strokeStyle = 'rgba(217, 119, 54, 0.6)';
+          gCtx.lineWidth = 2.5;
+          gCtx.stroke();
         }
+
+        // Labels
+        gCtx.font = '11px "JetBrains Mono", monospace';
+        gCtx.fillStyle = n.type === 'core' ? '#ffffff' : (n.url ? '#d97736' : '#949da8');
+        gCtx.textAlign = 'center';
+        gCtx.fillText(n.label, n.x, n.y + n.r + 15);
       });
 
-      requestAnimationFrame(drawUniverse);
+      gCtx.restore();
+      requestAnimationFrame(renderGraph);
     }
-    drawUniverse();
+    renderGraph();
 
-    /* ==========================================================================
-       4. JOURNEY FOX & JUMP PHYSICS (Bulletproof Canvas & Independent Logic)
-       ========================================================================== */
+    /* 4. JOURNEY FOX & JUMP */
     const stages = [
       { year: "2016", text: "2016 > Hands-on mechanics: teardown of small engines, structural fixes, and learning circuit fundamentals." },
       { year: "2018", text: "2018 > Embedded hardware projects, Arduino microcontrollers, custom logic and first software algorithms." },
@@ -608,16 +600,8 @@
     window.addEventListener('resize', resizeFox);
     resizeFox();
 
-    // Fox Physics state
-    let foxX = 0;
-    let targetX = 0;
-    let jumpY = 0;
-    let jumpVy = 0;
-
-    function initFoxPos() {
-      foxX = targetX = fWidth * 0.1;
-    }
-    setTimeout(initFoxPos, 50);
+    let foxX = 0, targetX = 0, jumpY = 0, jumpVy = 0;
+    setTimeout(() => { foxX = targetX = fWidth * 0.1; }, 50);
 
     const stageEl = document.getElementById('j-stage');
     const yearEl = document.getElementById('j-year');
@@ -642,31 +626,22 @@
     function goToStage(idx) {
       if (idx < 0 || idx >= stages.length) return;
       curStage = idx;
-
-      // Update UI
       stageEl.textContent = `STAGE 0${curStage + 1} / 0${stages.length}`;
       yearEl.textContent = `YEAR ${stages[curStage].year}`;
       meters.forEach((m, i) => m.classList.toggle('active', i <= curStage));
       typeLog(stages[curStage].text);
-
-      // Trigger jump physics
       targetX = fWidth * 0.1 + (curStage / (stages.length - 1)) * (fWidth * 0.8);
-      jumpVy = -7.5; // Jump impulse
+      jumpVy = -7.5;
     }
 
-    // Direct event bindings
     document.getElementById('btn-next').onclick = () => goToStage((curStage + 1) % stages.length);
     document.getElementById('btn-prev').onclick = () => goToStage((curStage - 1 + stages.length) % stages.length);
-
-    // Initial message
     typeLog(stages[0].text);
 
-    // Render Fox Loop
     function renderFox() {
       fCtx.clearRect(0, 0, fWidth, fHeight);
       const groundY = fHeight - 14;
 
-      // Dashed track line
       fCtx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
       fCtx.setLineDash([4, 6]);
       fCtx.beginPath();
@@ -675,45 +650,36 @@
       fCtx.stroke();
       fCtx.setLineDash([]);
 
-      // Stations
       stages.forEach((_, i) => {
         const sx = fWidth * 0.1 + (i / (stages.length - 1)) * (fWidth * 0.8);
         fCtx.fillStyle = i <= curStage ? '#d97736' : 'rgba(255,255,255,0.15)';
         fCtx.fillRect(sx - 2, groundY - 2, 4, 4);
       });
 
-      // Jump Physics update
       foxX += (targetX - foxX) * 0.12;
       jumpY += jumpVy;
-      jumpVy += 0.45; // Gravity
-      if (jumpY >= 0) {
-        jumpY = 0;
-        jumpVy = 0;
-      }
+      jumpVy += 0.45;
+      if (jumpY >= 0) { jumpY = 0; jumpVy = 0; }
 
-      // Draw Pixel Fox (Sprite)
       const fx = Math.floor(foxX - 10);
       const fy = Math.floor(groundY - 18 + jumpY);
       
-      // Body & Head (Amber)
       fCtx.fillStyle = '#d97736';
-      fCtx.fillRect(fx + 2, fy + 4, 10, 8); // Body
-      fCtx.fillRect(fx + 8, fy, 6, 6);     // Head
-      fCtx.fillRect(fx + 9, fy - 2, 2, 2);  // Ear 1
-      fCtx.fillRect(fx + 13, fy - 2, 2, 2); // Ear 2
-      fCtx.fillRect(fx - 2, fy + 6, 4, 4);  // Tail
+      fCtx.fillRect(fx + 2, fy + 4, 10, 8);
+      fCtx.fillRect(fx + 8, fy, 6, 6);
+      fCtx.fillRect(fx + 9, fy - 2, 2, 2);
+      fCtx.fillRect(fx + 13, fy - 2, 2, 2);
+      fCtx.fillRect(fx - 2, fy + 6, 4, 4);
 
-      // White chest / snout
       fCtx.fillStyle = '#ffffff';
       fCtx.fillRect(fx + 4, fy + 8, 4, 3);
       fCtx.fillRect(fx + 12, fy + 3, 3, 3);
       fCtx.fillRect(fx - 2, fy + 6, 2, 2);
 
-      // Dark feet & eye
       fCtx.fillStyle = '#090a0d';
-      fCtx.fillRect(fx + 11, fy + 1, 1, 2); // Eye
-      fCtx.fillRect(fx + 3, fy + 12, 2, 3); // Leg
-      fCtx.fillRect(fx + 8, fy + 12, 2, 3); // Leg
+      fCtx.fillRect(fx + 11, fy + 1, 1, 2);
+      fCtx.fillRect(fx + 3, fy + 12, 2, 3);
+      fCtx.fillRect(fx + 8, fy + 12, 2, 3);
 
       requestAnimationFrame(renderFox);
     }

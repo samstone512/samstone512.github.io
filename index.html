@@ -1,689 +1,1078 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Parsa Samimi — Polymath & Systems Builder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --bg: #090a0d;
-      --card-bg: rgba(255, 255, 255, 0.02);
-      --card-border: rgba(255, 255, 255, 0.05);
-      --text-main: #f0f3f6;
-      --text-muted: #8b949e;
-      --text-faint: #4b525d;
-      --accent: #d97736;
-      --mint: #3dd68c;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parsa Samimi — Portfolio</title>
+    <meta name="description" content="Parsa Samimi — Polymath & Systems Builder. Mechanical Engineering, AI Pipelines, IoT, and Creative Media.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #7ab98f;
+            --green-hi: #a8e6c0;
+            --purple: #9b8ec2;
+            --bg: #0a0a0a;
+            --bg-soft: #101010;
+            --card: #131313;
+            --border: #222;
+            --text: #ededed;
+            --muted: #8b8b8b;
+            --grad: linear-gradient(135deg, #7ab98f, #9b8ec2);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.2; }
+        a { color: inherit; text-decoration: none; }
+        section { scroll-margin-top: 70px; position: relative; z-index: 2; }
+        ::selection { background: rgba(155, 142, 194, .35); color: #fff; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text-main); font-family: var(--font-sans); }
-    body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        /* Spotlight Glow */
+        #glow {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 25%), rgba(122, 185, 143, .065), rgba(155, 142, 194, .05) 42%, transparent 70%);
+        }
 
-    /* SPOTLIGHT */
-    .spotlight {
-      position: fixed; top: 0; left: 0;
-      width: 650px; height: 650px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 119, 54, 0.035) 0%, transparent 70%);
-      pointer-events: none; transform: translate(-50%, -50%); z-index: 2;
-    }
+        /* Galaxy Knowledge Graph Canvas */
+        #galaxy-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform;
+        }
+        #galaxy-canvas.interactive {
+            pointer-events: auto;
+            z-index: 3;
+        }
 
-    /* BACKGROUND UNIVERSE GRAPH (FIXED & DYNAMIC) */
-    #knowledge-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1; /* زیر سکشن‌ها یا تعاملی در بازه فرود */
-      transition: opacity 0.15s ease-out;
-      pointer-events: none; /* تا وقتی نرسیده کلیک‌ها به محتوا برود */
-    }
-    #knowledge-canvas.interactive {
-      pointer-events: auto;
-      cursor: grab;
-    }
-    #knowledge-canvas.interactive:active {
-      cursor: grabbing;
-    }
+        .page { position: relative; z-index: 2; pointer-events: none; }
+        .page section, .page footer { pointer-events: auto; }
 
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; width: 100%;
-      padding: 24px 5vw;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 100; backdrop-filter: blur(12px);
-      background: rgba(9, 10, 13, 0.65);
-      border-bottom: 1px solid rgba(255,255,255,0.03);
-    }
-    .nav-brand { font-weight: 600; color: var(--text-main); text-decoration: none; font-size: 1.05rem; }
-    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text-main); }
-    .cv-pill { border: 1px solid rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; }
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--green), var(--purple)); border-radius: 9px; }
 
-    /* SECTIONS */
-    main { position: relative; z-index: 10; }
-    section {
-      min-height: 100vh;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 140px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+        .section { padding: 6rem 0; }
+        .section-title { font-size: 2.1rem; font-weight: 700; margin: 0 0 .3rem; letter-spacing: -.02em; }
+        .section-title .dot { color: var(--purple); }
+        .section-sub { color: var(--muted); margin: 0 0 3rem; }
 
-    h2.section-title {
-      font-size: 2.2rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      margin-bottom: 36px;
-    }
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 60px;
+            display: flex; align-items: center;
+            background: rgba(10, 10, 10, .72); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-in { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -.02em; }
+        .brand span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links { display: flex; gap: .35rem; align-items: center; }
+        .nav-link { padding: .4rem .65rem; font-size: .9rem; color: var(--muted); position: relative; transition: color .2s; }
+        .nav-link::after {
+            content: ''; position: absolute; left: .65rem; right: .65rem; bottom: .15rem; height: 2px;
+            background: var(--grad); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .25s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--text); }
+        .nav-link.active::after { transform: scaleX(1); }
+        .nav-cv {
+            border: 1px solid var(--green); color: var(--green); border-radius: 999px;
+            padding: .38rem 1.05rem; font-size: .85rem; font-weight: 600; transition: .2s; margin-left: .4rem;
+        }
+        .nav-cv:hover { background: var(--green); color: #0a0a0a; }
+        .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+        .nav-mobile { display: none; flex-direction: column; padding: 1rem 1.5rem; background: rgba(10, 10, 10, .97); border-bottom: 1px solid var(--border); }
+        .nav-mobile a { padding: .55rem .2rem; color: var(--muted); }
+        @media(max-width: 780px) { .nav-links { display: none; } .nav-toggle { display: block; } }
 
-    /* HERO */
-    .hero { text-align: center; align-items: center; }
-    .hero-greeting { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-faint); margin-bottom: 14px; letter-spacing: 0.12em; }
-    .hero-name { font-size: clamp(3.2rem, 7vw, 5.2rem); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 16px; }
-    .hero-type-container {
-      font-family: var(--font-mono); font-size: clamp(1.05rem, 2vw, 1.35rem);
-      color: var(--accent); min-height: 2em; display: flex; align-items: center; justify-content: center; margin-bottom: 36px;
-    }
-    .cursor { display: inline-block; width: 8px; height: 1.2em; background: var(--accent); margin-left: 6px; animation: blink 1s step-end infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .hero-cta { display: flex; gap: 14px; }
-    .btn { padding: 12px 24px; border-radius: 9999px; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; cursor: pointer; }
-    .btn-solid { background: #161920; border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); }
-    .btn-solid:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-    .btn-text { color: var(--text-muted); background: transparent; }
-    .btn-text:hover { color: var(--text-main); }
+        /* Hero Section (Transparent so Galaxy shines through) */
+        .hero {
+            position: relative; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            background: radial-gradient(ellipse 65% 55% at center, rgba(10, 10, 10, .25), rgba(10, 10, 10, .82));
+        }
+        .hero .content { position: relative; z-index: 2; width: min(92vw, 44rem); }
+        .hero .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: .78rem; letter-spacing: .2em; color: var(--green); font-weight: 600; margin: 0; }
+        .hero h1 { font-weight: 800; font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing: -.03em; margin: .5rem 0 .3rem; text-shadow: 0 2px 30px rgba(0, 0, 0, .9); }
+        .hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero .role { font-weight: 500; font-size: clamp(1.05rem, 2.6vw, 1.45rem); color: #e6e6e6; text-shadow: 0 2px 20px rgba(0, 0, 0, .95); line-height: 1.3; min-height: 1.7em; }
+        @media(max-width: 640px) { .hero .role { min-height: 3.2em; } }
+        #typed { color: var(--green); }
+        .role-cur { color: var(--purple); margin-left: 1px; animation: rolecur 1.05s step-end infinite; }
+        @keyframes rolecur { 50% { opacity: 0; } }
 
-    /* ABOUT */
-    .about-layout { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
-    .about-img-box {
-      aspect-ratio: 3/4; border-radius: 18px; background: rgba(9, 10, 13, 0.7);
-      border: 1px solid var(--card-border); display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; color: var(--text-faint); font-family: var(--font-mono); font-size: 0.8rem; padding: 16px;
-      backdrop-filter: blur(8px);
-    }
-    .about-text p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 22px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
-    .about-text strong { color: var(--text-main); font-weight: 500; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .skill-tag {
-      font-family: var(--font-mono); font-size: 0.78rem; padding: 5px 12px; border-radius: 9999px;
-      background: rgba(14, 16, 22, 0.7); border: 1px solid var(--card-border); color: var(--text-muted);
-      backdrop-filter: blur(6px);
-    }
+        .hero .hudlabel { position: absolute; z-index: 2; font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--muted); letter-spacing: .05em; }
+        .hudlabel.tl { top: 76px; left: 1.5rem; }
+        .hudlabel b { color: var(--green); }
 
-    /* THE LANDING DOCK (بین About و Now) */
-    .graph-dock {
-      min-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      pointer-events: none; /* خود سکشن مانع لمس گراف زیرش نشود */
-    }
-    .dock-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--accent);
-      background: rgba(16, 19, 25, 0.65);
-      border: 1px solid rgba(217, 119, 54, 0.25);
-      padding: 8px 18px;
-      border-radius: 30px;
-      backdrop-filter: blur(12px);
-      margin-bottom: 12px;
-    }
-    .dock-indicator::before {
-      content: '';
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-    .dock-title {
-      font-size: 2.2rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      margin-bottom: 10px;
-    }
-    .dock-hint {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-faint);
-    }
+        .hero-cta { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+        .btn { padding: .75rem 1.45rem; border-radius: 10px; font-weight: 600; font-size: .95rem; transition: .22s; }
+        .btn-p { background: var(--grad); color: #0a0a0a; }
+        .btn-p:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(122, 185, 143, .25); }
+        .btn-g { border: 1px solid var(--border); background: rgba(10, 10, 10, .6); backdrop-filter: blur(6px); color: var(--text); }
+        .btn-g:hover { border-color: var(--purple); color: var(--purple); }
 
-    /* NOW (مینیمال و معلق شبیه کد بیژن) */
-    .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .now-card {
-      background: rgba(12, 14, 18, 0.75);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      transition: all 0.25s;
-    }
-    .now-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-3px); }
-    .now-status {
-      display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--mint); margin-bottom: 14px;
-    }
-    .now-status::before { content:''; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); }
-    .now-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
-    .now-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+        /* About Section (Semi-translucent backdrop so zooming galaxy stays visible behind) */
+        #about {
+            background: linear-gradient(180deg, rgba(10, 10, 10, .86) 0%, rgba(10, 10, 10, .72) 100%);
+            backdrop-filter: blur(3px);
+        }
+        .about-grid { display: grid; grid-template-columns: 270px 1fr; gap: 3rem; align-items: start; }
+        .photo-wrap { border-radius: 16px; padding: 3px; background: var(--grad); }
+        .photo-wrap img { width: 100%; border-radius: 13px; border: 3px solid var(--bg); display: block; }
+        .lead { font-size: 1.05rem; color: #d6d6d6; margin-top: 0; }
+        .sub-head { font-weight: 600; color: var(--green); margin: 2rem 0 1rem; font-size: 1.05rem; }
+        .edu-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .8rem; }
+        .edu-item { padding-left: 1.2rem; position: relative; font-size: .95rem; }
+        .edu-item::before { content: ''; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); }
+        .edu-item .yr { color: var(--muted); font-size: .85rem; font-family: 'JetBrains Mono', monospace; }
+        .skills { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .skill {
+            padding: .35rem .85rem; border-radius: 999px; font-size: .82rem; font-family: 'JetBrains Mono', monospace;
+            color: #d6d6d6; background: rgba(16, 16, 16, .85); border: 1px solid var(--border); transition: .2s;
+        }
+        .skill:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
 
-    /* JOURNEY */
-    .journey-box { border: 1px solid var(--card-border); border-radius: 18px; padding: 32px; background: rgba(12, 14, 18, 0.75); backdrop-filter: blur(12px); }
-    .journey-header { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-faint); margin-bottom: 20px; }
-    .journey-meters { display: flex; gap: 4px; }
-    .jmeter { width: 14px; height: 7px; background: rgba(255,255,255,0.06); border-radius: 2px; }
-    .jmeter.active { background: var(--accent); }
-    #fox-canvas { width: 100%; height: 90px; display: block; margin-bottom: 20px; }
-    .journey-terminal {
-      min-height: 72px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.04);
-      border-radius: 10px; padding: 18px 20px; font-family: var(--font-mono); font-size: 0.92rem; color: var(--text-main); display: flex; align-items: center;
-    }
-    .journey-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
-    .jbtn {
-      font-family: var(--font-mono); font-size: 0.78rem; background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); padding: 8px 18px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
-    }
-    .jbtn:hover { color: var(--text-main); border-color: var(--accent); }
+        /* Graph Dock Section (Full viewport stage where Galaxy docks & becomes clickable) */
+        #graph-dock {
+            min-height: 105vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 5.5rem 0 2.5rem;
+            pointer-events: none; /* Let mouse pass directly to #galaxy-canvas */
+            background: radial-gradient(circle at center, transparent 35%, rgba(10, 10, 10, .65) 100%);
+        }
+        #graph-dock .dock-header,
+        #graph-dock .dock-footer {
+            pointer-events: auto;
+            position: relative;
+            z-index: 4;
+        }
+        .dock-badge {
+            display: inline-flex; align-items: center; gap: .5rem;
+            font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+            color: var(--green-hi); background: rgba(19, 19, 19, .85);
+            border: 1px solid rgba(122, 185, 143, .35); border-radius: 999px;
+            padding: .35rem .9rem; backdrop-filter: blur(8px);
+        }
+        .dock-badge .pulse-dot {
+            width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+            box-shadow: 0 0 8px var(--green); animation: cpulse 1.8s infinite;
+        }
+        .dock-hint {
+            text-align: center; font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+            color: var(--muted); background: rgba(10, 10, 10, .75);
+            border: 1px solid var(--border); border-radius: 999px;
+            padding: .45rem 1.2rem; width: fit-content; margin: 0 auto;
+            backdrop-filter: blur(8px);
+        }
+        .dock-hint b { color: var(--green); }
 
-    /* CONTACT */
-    .contact-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.9rem; margin-top: 20px; background: rgba(12, 14, 18, 0.7); backdrop-filter: blur(10px); }
-    .contact-table tr { border-bottom: 1px solid var(--card-border); }
-    .contact-table td { padding: 18px 12px; }
-    .contact-table td.label { color: var(--text-faint); width: 140px; font-size: 0.78rem; text-transform: uppercase; }
-    .contact-table a { color: var(--text-main); text-decoration: none; }
-    .contact-table a:hover { color: var(--accent); }
+        /* Solid background sections below Graph Dock so the galaxy scrolls up and disappears cleanly */
+        .solid-bg {
+            background: var(--bg);
+            position: relative;
+            z-index: 5;
+            border-top: 1px solid var(--border);
+        }
 
-    footer { text-align: center; padding: 40px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-faint); position: relative; z-index: 10; }
+        /* Now Section */
+        .now-combo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .ccard {
+            position: relative; background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 1.4rem; display: flex; flex-direction: column; transition: .25s; overflow: hidden;
+        }
+        .ccard:hover { transform: translateY(-4px); border-color: var(--green); }
+        .ccard .tg {
+            font-family: 'Press Start 2P', monospace; font-size: .5rem; line-height: 1.5;
+            text-transform: uppercase; color: var(--purple); display: inline-flex; align-items: center; gap: .5rem;
+        }
+        .ccard .tg::before {
+            content: ''; width: 8px; height: 8px; flex-shrink: 0;
+            background: radial-gradient(currentColor 40%, transparent 42%) 0 0/4px 4px;
+        }
+        .ccard .tt { font-weight: 600; font-size: 1.08rem; margin: .45rem 0 .5rem; }
+        .ccard .dd { font-size: .86rem; color: var(--muted); flex-grow: 1; }
+        .ccard .more { margin-top: 1.1rem; align-self: flex-start; font-size: .82rem; font-weight: 600; color: var(--green); }
+        .ccard .more:hover { color: var(--purple); }
+        .cstat {
+            position: absolute; top: 1.4rem; right: 1.3rem; z-index: 2;
+            display: inline-flex; align-items: center; gap: .45rem;
+            font-family: 'Press Start 2P', monospace; font-size: .45rem; text-transform: uppercase; color: var(--muted);
+        }
+        .cstat i { font-style: normal; }
+        .cstat .d { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: currentColor; }
+        .cstat.green { color: var(--green); }
+        .cstat.amber { color: #d8b46a; }
+        .cstat.blue { color: #6fb0e6; }
+        .cstat.rose { color: #e07f7a; }
+        .cstat.pulse .d { box-shadow: 0 0 7px currentColor; animation: cpulse 1.8s ease-in-out infinite; }
+        @keyframes cpulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+        .tile-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .45; }
+        .ccard > :not(.tile-bg):not(.cstat) { position: relative; z-index: 1; }
+        @media(max-width: 780px) { .now-combo { grid-template-columns: 1fr; } }
 
-    @media (max-width: 768px) {
-      .about-layout { grid-template-columns: 1fr; }
-      .about-img-box { max-width: 240px; margin: 0 auto; }
-    }
-  </style>
+        /* Journey — Retro CRT */
+        .crt {
+            position: relative; background: #060a08; border: 3px solid #2c3a32; border-radius: 12px;
+            padding: 1.4rem 1.4rem 1.2rem; box-shadow: inset 0 0 60px rgba(122, 185, 143, .07); overflow: hidden;
+        }
+        .crt::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 12px;
+            background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, .22) 3px);
+        }
+        .jhud {
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Press Start 2P', monospace; font-size: .58rem; color: var(--green);
+            text-shadow: 0 0 6px rgba(122, 185, 143, .5); margin-bottom: .9rem;
+        }
+        .jbar { display: inline-flex; gap: 3px; }
+        .jbar i { width: 12px; height: 12px; background: #1d2a22; display: inline-block; }
+        .jbar i.on { background: var(--green); box-shadow: 0 0 5px var(--green); }
+        #jcv { display: block; width: 100%; height: 210px; image-rendering: pixelated; cursor: pointer; position: relative; z-index: 1; }
+        .jdialog {
+            margin-top: .9rem; border: 2px solid #2c3a32; border-radius: 6px; background: #040706;
+            padding: .85rem 1rem; height: 6.2rem; overflow: hidden; font-family: 'VT323', monospace;
+            font-size: 1.35rem; line-height: 1.25; color: var(--green-hi); text-shadow: 0 0 6px rgba(122, 185, 143, .35);
+        }
+        @media(max-width: 780px) { .jdialog { height: 8rem; } }
+        .jdialog .yr { color: var(--purple); }
+        .jblink { animation: bl 1s step-end infinite; }
+        @keyframes bl { 50% { opacity: 0; } }
+        .jcontrols { display: flex; justify-content: space-between; align-items: center; margin-top: .9rem; }
+        .jbtn {
+            font-family: 'Press Start 2P', monospace; font-size: .55rem; color: var(--green);
+            background: transparent; border: 2px solid var(--green); border-radius: 4px; padding: .55rem .85rem; cursor: pointer; transition: .12s;
+        }
+        .jbtn:hover { background: var(--green); color: #060a08; }
+        .jbtn:disabled { opacity: .3; cursor: not-allowed; }
+        .jmid { font-family: 'Press Start 2P', monospace; font-size: .45rem; color: var(--muted); }
+
+        /* Contact Section */
+        .contact-grid { display: flex; align-items: center; gap: 3.5rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+        .globe-wrap { width: 320px; height: 320px; flex-shrink: 0; }
+        .globe-wrap canvas { width: 100%; height: 100%; display: block; }
+        .readout { min-width: 310px; flex: 1; max-width: 440px; }
+        .readout .ln { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--border); padding: .8rem 0; font-size: .92rem; }
+        .readout .ln .k { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: .78rem; letter-spacing: .05em; }
+        .readout .ln a { color: var(--text); font-weight: 500; transition: .2s; }
+        .readout .ln a:hover { color: var(--green); }
+        .footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 3.5rem 0 2rem; }
+
+        /* Reveal animation */
+        body.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+        body.js .reveal.visible { opacity: 1; transform: none; }
+        @media(max-width: 780px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } .photo-wrap { max-width: 240px; } .contact-grid { flex-direction: column; } }
+    </style>
 </head>
 <body>
 
-  <div class="spotlight" id="spotlight"></div>
+<div id="glow"></div>
+<!-- Interactive Galaxy Knowledge Graph Canvas -->
+<canvas id="galaxy-canvas"></canvas>
 
-  <!-- FIXED KNOWLEDGE UNIVERSE (سفینه فضایی شناور) -->
-  <canvas id="knowledge-canvas"></canvas>
+<header class="nav">
+    <div class="nav-in">
+        <a href="#home" class="brand">Parsa <span>Samimi</span></a>
+        <nav class="nav-links">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#graph-dock" class="nav-link">Graph</a>
+            <a href="#now" class="nav-link">Now</a>
+            <a href="#journey" class="nav-link">Journey</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="#contact" class="nav-cv">CV</a>
+        </nav>
+        <button class="nav-toggle" id="menu-button">☰</button>
+    </div>
+    <div class="nav-mobile" id="mobile-menu">
+        <a href="#about" class="m-link">About</a>
+        <a href="#graph-dock" class="m-link">Graph</a>
+        <a href="#now" class="m-link">Now</a>
+        <a href="#journey" class="m-link">Journey</a>
+        <a href="#contact" class="m-link">Contact</a>
+        <a href="#contact" class="m-link">CV</a>
+    </div>
+</header>
 
-  <nav>
-    <a href="#home" class="nav-brand">Parsa Samimi</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#graph-dock">Graph</a></li>
-      <li><a href="#now">Now</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="#" class="cv-pill">CV</a></li>
-    </ul>
-  </nav>
-
-  <main>
+<main class="page">
     <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-greeting">HI, I'M</div>
-      <h1 class="hero-name">Parsa Samimi</h1>
-      <div class="hero-type-container">
-        <span id="type-target"></span>
-        <span class="cursor"></span>
-      </div>
-      <div class="hero-cta">
-        <a href="#graph-dock" class="btn btn-solid">Explore Cosmos &rarr;</a>
-        <a href="#contact" class="btn btn-text">Get in touch</a>
-      </div>
+    <section id="home" class="hero">
+        <div class="hudlabel tl">KNOWLEDGE GALAXY · <b>6 CLUSTERS · 22 NODES</b></div>
+        <div class="content">
+            <p class="eyebrow">HI, I'M</p>
+            <h1>Parsa <span>Samimi</span></h1>
+            <p class="role"><span id="typed"></span><span class="role-cur">▌</span></p>
+            <div class="hero-cta">
+                <a href="#graph-dock" class="btn btn-p">Explore Knowledge Graph ↓</a>
+                <a href="#now" class="btn btn-g">What I'm building now</a>
+            </div>
+        </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about">
-      <h2 class="section-title">About.</h2>
-      <div class="about-layout">
-        <div class="about-img-box">
-          <span>[ Parsa's Photo ]<br>3:4 Ratio</span>
+    <section id="about" class="section">
+        <div class="wrap">
+            <h2 class="section-title reveal">About<span class="dot">.</span></h2>
+            <div class="about-grid">
+                <div class="photo-wrap reveal">
+                    <img src="img/me.png" alt="Parsa Samimi" onerror="this.onerror=null;this.src='https://placehold.co/400x400/131313/7ab98f?text=Parsa+Samimi';">
+                </div>
+                <div class="reveal">
+                    <p class="lead">I'm Parsa Samimi, a polymath, mechanical engineer, and systems builder bridging physical hardware, generative AI pipelines, and visual storytelling. From designing functional enclosures in SolidWorks and building ESP32/Arduino smart-home ecosystems to engineering automated ComfyUI video workflows and crafting educational media, I love turning complex ideas into tangible systems.</p>
+                    <h3 class="sub-head">Core Domains</h3>
+                    <ul class="edu-list">
+                        <li class="edu-item">Mechanical Engineering &amp; CAD Design <span class="yr">— SolidWorks · Biomechanics · 3D Printing</span></li>
+                        <li class="edu-item">AI Pipelines &amp; Software Systems <span class="yr">— Python · Linux · ComfyUI · RAG</span></li>
+                        <li class="edu-item">Embedded Electronics &amp; IoT <span class="yr">— Arduino · ESP32 · Raspberry Pi · Robotics</span></li>
+                        <li class="edu-item">Visual Media &amp; Content Production <span class="yr">— DaVinci Resolve · Premiere · After Effects</span></li>
+                    </ul>
+                    <h3 class="sub-head">Toolkit</h3>
+                    <div class="skills">
+                        <span class="skill">Python</span><span class="skill">C/C++</span><span class="skill">Linux</span><span class="skill">Docker</span>
+                        <span class="skill">ComfyUI</span><span class="skill">SolidWorks</span><span class="skill">MATLAB</span><span class="skill">Adams</span>
+                        <span class="skill">Arduino</span><span class="skill">ESP32</span><span class="skill">Raspberry Pi</span>
+                        <span class="skill">DaVinci Resolve</span><span class="skill">Premiere Pro</span><span class="skill">After Effects</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="about-text">
-          <p>
-            I'm <strong>Parsa</strong>, a full-stack systems builder and polymath. I operate where hardware machining, embedded electronics, and software intersect — from tearing down combustion engines to training custom ML workflows.
-          </p>
-          <p>
-            I'm fascinated by the underlying mechanics of complex systems: <em>"If you know the WHY, you'll figure out the HOW."</em> When I'm not prototyping custom thermoelectric GPU cooling or configuring microcontrollers, I film and direct video projects exploring science and mental models.
-          </p>
-          <div class="skill-tags">
-            <span class="skill-tag">Robotics & ESP32</span>
-            <span class="skill-tag">Mechanical Modding</span>
-            <span class="skill-tag">Python & AI</span>
-            <span class="skill-tag">Systems Design</span>
-            <span class="skill-tag">DaVinci / Premiere</span>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- GRAPH DOCK (فضای اختصاصی بین About و Now برای نشستن کامل سفینه) -->
-    <section id="graph-dock" class="graph-dock">
-      <div class="dock-indicator">ORBITAL DOCKING POINT</div>
-      <h2 class="dock-title">Knowledge Architecture</h2>
-      <p class="dock-hint">● Drag nodes to interact &bull; Click YouTube node to launch channel</p>
+    <!-- GRAPH DOCK (Interactive Galaxy Stage) -->
+    <section id="graph-dock">
+        <div class="wrap dock-header">
+            <div class="dock-badge"><span class="pulse-dot"></span> INTERACTIVE GALAXY DOCKED</div>
+            <h2 class="section-title" style="margin-top:.6rem;">Knowledge Graph<span class="dot">.</span></h2>
+        </div>
+        <div class="wrap dock-footer">
+            <div class="dock-hint"><b>Click</b> any node to open its link · <b>Drag</b> nodes to rearrange the constellation</div>
+        </div>
     </section>
 
-    <!-- NOW -->
-    <section id="now">
-      <h2 class="section-title">Now.</h2>
-      <div class="now-grid">
-        <div class="now-card">
-          <div class="now-status">Active Research</div>
-          <div class="now-title">Multimodal Second Brain</div>
-          <div class="now-desc">Developing a unified, lightweight local retrieval AI connecting Notion, PDFs, and multimodal knowledge graphs.</div>
-        </div>
-        <div class="now-card">
-          <div class="now-status">Prototyping</div>
-          <div class="now-title">Hardware & Thermal Modding</div>
-          <div class="now-desc">Custom Peltier thermoelectric boosters and structural metal fabrication for extreme heat dissipation.</div>
-        </div>
-        <div class="now-card">
-          <div class="now-status">Production</div>
-          <div class="now-title">YouTube & Science Media</div>
-          <div class="now-desc">Filming and editing engineering challenges on @Parsa_Samimi focusing on first-principles reasoning.</div>
-        </div>
-        <div class="now-card">
-          <div class="now-status">Building</div>
-          <div class="now-title">Home Automation & IoT</div>
-          <div class="now-desc">Designing custom ESP32/Arduino distributed sensor clusters for automated physical environments.</div>
-        </div>
-        <div class="now-card">
-          <div class="now-status">Exploring</div>
-          <div class="now-title">Automotive Mechanics</div>
-          <div class="now-desc">Hands-on vehicle component overhauls, engine teardowns, and mechanical structural tuning.</div>
-        </div>
-        <div class="now-card">
-          <div class="now-status">Reading</div>
-          <div class="now-title">Polymath Thinking & Systems</div>
-          <div class="now-desc">Studying high-leverage mental models, feedback loops, and interdisciplinary problem solving.</div>
-        </div>
-      </div>
-    </section>
+    <!-- SOLID CONTENT BELOW (Graph scrolls up and exits cleanly) -->
+    <div class="solid-bg">
+        <!-- NOW -->
+        <section id="now" class="section">
+            <div class="wrap">
+                <h2 class="section-title reveal">Now<span class="dot">.</span></h2>
+                <p class="section-sub reveal">What I'm building, experimenting with, and crafting right now.</p>
+                <div class="now-combo">
+                    <div class="ccard reveal">
+                        <canvas class="tile-bg" id="tileRover"></canvas>
+                        <div class="cstat green pulse"><span class="d"></span><i>Active</i></div>
+                        <div class="tg">AI &amp; Media</div>
+                        <div class="tt">Automated Talking-Head Pipeline</div>
+                        <div class="dd">Cloud GPU workflows combining ComfyUI, ElevenLabs, and lip-sync models to produce multilingual educational content and animated podcasts.</div>
+                        <a href="https://www.youtube.com/@parsasamimi" target="_blank" class="more">Watch on YouTube →</a>
+                    </div>
+                    <div class="ccard reveal">
+                        <div class="cstat amber"><span class="d"></span><i>Building</i></div>
+                        <div class="tg">Systems</div>
+                        <div class="tt">AI Second Brain &amp; Finance Bot</div>
+                        <div class="dd">Telegram bot integrated with Gemini API and Notion to parse voice notes, receipts, and SMS transactions automatically.</div>
+                        <a href="https://github.com/samstone512" target="_blank" class="more">Explore GitHub →</a>
+                    </div>
+                    <div class="ccard reveal">
+                        <canvas class="tile-bg" id="tileLander"></canvas>
+                        <div class="cstat green pulse"><span class="d"></span><i>Live</i></div>
+                        <div class="tg">IoT &amp; Hardware</div>
+                        <div class="tt">Cyberpunk Smart Home</div>
+                        <div class="dd">Custom ESP32/Arduino controllers with web dashboards, IR blasters, relays, and SolidWorks 3D-printed enclosures.</div>
+                    </div>
+                    <div class="ccard reveal">
+                        <div class="cstat blue"><span class="d"></span><i>Ongoing</i></div>
+                        <div class="tg">Mechanical</div>
+                        <div class="tt">CAD &amp; Functional Prototyping</div>
+                        <div class="dd">Designing mechanical assemblies, exoskeleton concepts, and precision PLA parts in SolidWorks.</div>
+                    </div>
+                    <div class="ccard reveal">
+                        <div class="cstat amber"><span class="d"></span><i>Crafting</i></div>
+                        <div class="tg">DIY Studio</div>
+                        <div class="tt">Wood, Metal &amp; Leather Work</div>
+                        <div class="dd">Hands-on fabrication combining traditional craftsmanship with modern hardware tinkering.</div>
+                    </div>
+                    <div class="ccard reveal">
+                        <canvas class="tile-bg" id="tileAsteroid"></canvas>
+                        <div class="cstat rose pulse"><span class="d"></span><i>Training</i></div>
+                        <div class="tg">Athletics</div>
+                        <div class="tt">Calisthenics &amp; Martial Arts</div>
+                        <div class="dd">Strength conditioning, bodyweight progressions, climbing, and outdoor trail exploration.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- JOURNEY -->
-    <section id="journey">
-      <h2 class="section-title">Journey.</h2>
-      <div class="journey-box">
-        <div class="journey-header">
-          <span id="j-stage">STAGE 01 / 06</span>
-          <div class="journey-meters" id="j-meters">
-            <div class="jmeter active"></div>
-            <div class="jmeter"></div>
-            <div class="jmeter"></div>
-            <div class="jmeter"></div>
-            <div class="jmeter"></div>
-            <div class="jmeter"></div>
-          </div>
-          <span id="j-year">YEAR 2016</span>
-        </div>
-        <canvas id="fox-canvas"></canvas>
-        <div class="journey-terminal">
-          <span id="j-log"></span>
-        </div>
-        <div class="journey-actions">
-          <button class="jbtn" id="btn-prev">&larr; PREV</button>
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-faint);">CLICK TO JUMP</span>
-          <button class="jbtn" id="btn-next">NEXT &rarr;</button>
-        </div>
-      </div>
-    </section>
+        <!-- JOURNEY -->
+        <section id="journey" class="section" style="background:var(--bg-soft);">
+            <div class="wrap">
+                <h2 class="section-title reveal">Journey<span class="dot">.</span></h2>
+                <div class="crt reveal">
+                    <div class="jhud">
+                        <span id="jstage">STAGE 01/06</span>
+                        <span class="jbar" id="jbar"></span>
+                        <span id="jyr">YEAR 2016</span>
+                    </div>
+                    <canvas id="jcv"></canvas>
+                    <div class="jdialog"><span id="jlog"></span><span class="jblink">▮</span></div>
+                    <div class="jcontrols">
+                        <button class="jbtn" id="jprev">◀ PREV</button>
+                        <span class="jmid">← / → TO JUMP</span>
+                        <button class="jbtn" id="jnext">NEXT ▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- CONTACT -->
-    <section id="contact">
-      <h2 class="section-title" style="font-size: 2.6rem;">Let's talk.</h2>
-      <table class="contact-table">
-        <tr>
-          <td class="label">Location</td>
-          <td>Tehran, Iran &bull; Worldwide Collabs</td>
-        </tr>
-        <tr>
-          <td class="label">YouTube</td>
-          <td><a href="https://www.youtube.com/@Parsa_Samimi" target="_blank" rel="noreferrer">@Parsa_Samimi &rarr;</a></td>
-        </tr>
-        <tr>
-          <td class="label">GitHub</td>
-          <td><a href="https://github.com/samstone512" target="_blank" rel="noreferrer">samstone512 &rarr;</a></td>
-        </tr>
-        <tr>
-          <td class="label">Email</td>
-          <td><a href="mailto:parsasamimi512@gmail.com">parsasamimi512@gmail.com &rarr;</a></td>
-        </tr>
-      </table>
-    </section>
-  </main>
+        <!-- CONTACT -->
+        <section id="contact" class="section">
+            <div class="wrap">
+                <h2 class="section-title reveal" style="text-align:center;">Let's talk<span class="dot">.</span></h2>
+                <div class="contact-grid">
+                    <div class="globe-wrap reveal"><canvas id="gl"></canvas></div>
+                    <div class="readout reveal">
+                        <div class="ln"><span class="k">STATUS</span><span>Polymath &amp; Systems Builder</span></div>
+                        <div class="ln"><span class="k">YOUTUBE</span><a href="https://www.youtube.com/@parsasamimi" target="_blank">@parsasamimi →</a></div>
+                        <div class="ln"><span class="k">GITHUB</span><a href="https://github.com/samstone512" target="_blank">github.com/samstone512 →</a></div>
+                        <div class="ln"><span class="k">EMAIL</span><a href="mailto:parsasamimi512@gmail.com">parsasamimi512@gmail.com</a></div>
+                    </div>
+                </div>
+                <div class="footer">© <span id="year"></span> Parsa Samimi</div>
+            </div>
+        </section>
+    </div>
+</main>
 
-  <footer>
-    &copy; 2026 Parsa Samimi &bull; Crafted with code & precision.
-  </footer>
+<script>
+document.body.classList.add('js');
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+function gp(t, a) {
+    return `rgba(${lerp(122, 155, t) | 0},${lerp(185, 142, t) | 0},${lerp(143, 194, t) | 0},${a})`;
+}
+function fit(cv) {
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.floor(r.width * dpr));
+    cv.height = Math.max(1, Math.floor(r.height * dpr));
+    const x = cv.getContext('2d');
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cv._w = r.width;
+    cv._h = r.height;
+    return x;
+}
 
-  <script>
-    /* 1. SPOTLIGHT */
-    const spotlight = document.getElementById('spotlight');
-    window.addEventListener('mousemove', e => {
-      spotlight.style.left = `${e.clientX}px`;
-      spotlight.style.top = `${e.clientY}px`;
+/* =========================================================================
+   GALAXY KNOWLEDGE GRAPH (graphnods.md + Scroll Docking & Exit Mechanics)
+   ========================================================================= */
+(function initGalaxyGraph() {
+    const cv = document.getElementById('galaxy-canvas');
+    const dockSec = document.getElementById('graph-dock');
+    let ctx = fit(cv);
+    window.addEventListener('resize', () => { ctx = fit(cv); });
+
+    // Background ambient stars
+    const stars = Array.from({ length: 140 }, () => ({
+        x: (Math.random() - 0.5) * 2.2,
+        y: (Math.random() - 0.5) * 2.2,
+        r: Math.random() * 1.4 + 0.3,
+        a: Math.random() * 0.6 + 0.15,
+        tw: Math.random() * 0.004 + 0.001
+    }));
+
+    // Node Definitions from graphnods.md (with clickable URLs)
+    const CLUSTERS = [
+        {
+            id: 'media', label: 'Media & YouTube', url: 'https://www.youtube.com/@parsasamimi',
+            angle: -Math.PI * 0.78, dist: 235, color: '#a8e6c0',
+            subs: [
+                { label: 'Edit: DaVinci / Pr / Ps / Ae', url: 'https://www.youtube.com/@parsasamimi' },
+                { label: 'Photography', url: 'https://www.youtube.com/@parsasamimi' },
+                { label: 'Videography', url: 'https://www.youtube.com/@parsasamimi' },
+                { label: '@parsasamimi channel', url: 'https://www.youtube.com/@parsasamimi', highlight: true }
+            ]
+        },
+        {
+            id: 'software', label: 'Software & AI', url: 'https://github.com/samstone512',
+            angle: -Math.PI * 0.22, dist: 245, color: '#9b8ec2',
+            subs: [
+                { label: 'GitHub', url: 'https://github.com/samstone512', highlight: true },
+                { label: 'Linux', url: 'https://github.com/samstone512' },
+                { label: 'Python · C · C++', url: 'https://github.com/samstone512' },
+                { label: 'ComfyUI', url: 'https://github.com/samstone512' }
+            ]
+        },
+        {
+            id: 'mech', label: 'Mechanical Eng', url: '#now',
+            angle: Math.PI * 0.05, dist: 265, color: '#7ab98f',
+            subs: [
+                { label: 'SolidWorks · SAM · Adams · MATLAB', url: '#now' },
+                { label: 'Teardown Engine', url: '#now' },
+                { label: 'Exoskeleton', url: '#now' },
+                { label: 'Biomechanics', url: '#now' },
+                { label: 'Mechanical Design', url: '#now' }
+            ]
+        },
+        {
+            id: 'iot', label: 'Electronics & IoT', url: 'https://github.com/samstone512',
+            angle: Math.PI * 0.36, dist: 245, color: '#b4a5e0',
+            subs: [
+                { label: 'Robotics', url: 'https://github.com/samstone512' },
+                { label: 'Arduino · ESP32 · Raspberry Pi', url: 'https://github.com/samstone512' },
+                { label: 'Smart Home', url: 'https://github.com/samstone512' },
+                { label: 'Cyberpunk Home Project', url: '#now', highlight: true }
+            ]
+        },
+        {
+            id: 'diy', label: 'DIY', url: '#now',
+            angle: Math.PI * 0.72, dist: 225, color: '#8fd1a6',
+            subs: [
+                { label: 'Wood Work', url: '#now' },
+                { label: 'Metal Work', url: '#now' },
+                { label: 'Leather Work', url: '#now' }
+            ]
+        },
+        {
+            id: 'sport', label: 'Sport', url: '#now',
+            angle: Math.PI * 0.98, dist: 230, color: '#9b8ec2',
+            subs: [
+                { label: 'Martial Arts', url: '#now' },
+                { label: 'Calisthenics', url: '#now' },
+                { label: 'Climbing · Hiking', url: '#now' }
+            ]
+        }
+    ];
+
+    const nodes = [];
+    const links = [];
+
+    // Core Node
+    const coreNode = {
+        id: 'core', label: 'PARSA SAMIMI', url: '#about',
+        type: 'core', r: 13, x: 0, y: 0, ox: 0, oy: 0, vx: 0, vy: 0,
+        color: '#a8e6c0', phase: 0
+    };
+    nodes.push(coreNode);
+
+    CLUSTERS.forEach((c, ci) => {
+        const mx = Math.cos(c.angle) * c.dist;
+        const my = Math.sin(c.angle) * c.dist;
+        const mainNode = {
+            id: c.id, label: c.label, url: c.url,
+            type: 'main', r: 8.5, x: mx, y: my, ox: mx, oy: my, vx: 0, vy: 0,
+            color: c.color, phase: ci * 1.1
+        };
+        nodes.push(mainNode);
+        links.push({ source: coreNode, target: mainNode, strength: 'strong' });
+
+        const spread = 0.95;
+        c.subs.forEach((s, si) => {
+            const frac = c.subs.length === 1 ? 0 : (si / (c.subs.length - 1)) - 0.5;
+            const subAngle = c.angle + frac * spread;
+            const subDist = 92 + (si % 2) * 24;
+            const sx = mx + Math.cos(subAngle) * subDist;
+            const sy = my + Math.sin(subAngle) * subDist;
+            const subNode = {
+                id: `${c.id}_${si}`, label: s.label, url: s.url,
+                type: 'sub', r: s.highlight ? 5.5 : 4.2,
+                x: sx, y: sy, ox: sx, oy: sy, vx: 0, vy: 0,
+                color: s.highlight ? '#a8e6c0' : c.color,
+                highlight: !!s.highlight,
+                phase: ci + si * 0.7
+            };
+            nodes.push(subNode);
+            links.push({ source: mainNode, target: subNode, strength: 'sub' });
+        });
     });
 
-    /* 2. TYPEWRITER */
+    // Interaction & Scroll State
+    let curScale = 0.42;
+    let curAlpha = 0.2;
+    let curTranslateY = 0;
+    let galaxyRot = 0;
+
+    let pointer = { x: 0, y: 0, active: false };
+    let hoveredNode = null;
+    let draggedNode = null;
+    let dragMoved = false;
+
+    function screenToWorld(sx, sy) {
+        const w = cv._w, h = cv._h;
+        const responsiveFit = Math.min(w, h) / 760;
+        const s = curScale * Math.max(0.58, Math.min(1.15, responsiveFit));
+        return {
+            x: (sx - w / 2) / s,
+            y: (sy - (h / 2 + curTranslateY)) / s
+        };
+    }
+
+    cv.addEventListener('mousemove', e => {
+        const r = cv.getBoundingClientRect();
+        pointer.x = e.clientX - r.left;
+        pointer.y = e.clientY - r.top;
+        pointer.active = true;
+
+        if (draggedNode) {
+            dragMoved = true;
+            const wp = screenToWorld(pointer.x, pointer.y);
+            draggedNode.x = wp.x;
+            draggedNode.y = wp.y;
+            draggedNode.ox = wp.x;
+            draggedNode.oy = wp.y;
+        }
+    });
+
+    cv.addEventListener('mousedown', e => {
+        if (!cv.classList.contains('interactive')) return;
+        const r = cv.getBoundingClientRect();
+        pointer.x = e.clientX - r.left;
+        pointer.y = e.clientY - r.top;
+        if (hoveredNode) {
+            draggedNode = hoveredNode;
+            dragMoved = false;
+        }
+    });
+
+    window.addEventListener('mouseup', () => {
+        if (draggedNode && !dragMoved && draggedNode.url) {
+            if (draggedNode.url.startsWith('#')) {
+                const target = document.querySelector(draggedNode.url);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                window.open(draggedNode.url, '_blank', 'noopener');
+            }
+        }
+        draggedNode = null;
+    });
+
+    function computeScrollState() {
+        const rect = dockSec.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // Distance of dock section top from viewport top
+        // When rect.top > vh: we are in Hero / upper About (far galaxy)
+        // When rect.top approaches 0: zooming in & docking
+        // When rect.top < 0: user scrolls past Graph Dock -> translate whole canvas upward with section!
+        const approachStart = vh * 1.65;
+        const progress = clamp(1 - (rect.top / approachStart), 0, 1);
+        // Smooth cubic ease
+        const eased = progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        const targetScale = lerp(0.40, 1.0, eased);
+        const targetAlpha = lerp(0.18, 1.0, eased);
+        // Once docked (rect.top < 0), move upward 1:1 with the section so subsequent sections have no background
+        const targetY = rect.top < 0 ? rect.top : 0;
+
+        curScale = lerp(curScale, targetScale, 0.12);
+        curAlpha = lerp(curAlpha, targetAlpha, 0.12);
+        curTranslateY = lerp(curTranslateY, targetY, 0.25);
+
+        // Enable pointer interactivity only when docked and still visible on screen
+        const isDocked = progress > 0.86 && rect.bottom > vh * 0.25;
+        cv.classList.toggle('interactive', isDocked);
+        if (!isDocked) {
+            hoveredNode = null;
+            cv.style.cursor = 'default';
+        }
+    }
+
+    function renderGalaxy(t) {
+        computeScrollState();
+        const w = cv._w, h = cv._h;
+        ctx.clearRect(0, 0, w, h);
+
+        // If completely scrolled out of viewport above, skip heavy drawing
+        if (curTranslateY < -h * 1.15) return;
+
+        const responsiveFit = Math.min(w, h) / 760;
+        const s = curScale * Math.max(0.58, Math.min(1.15, responsiveFit));
+        const isInteractive = cv.classList.contains('interactive');
+
+        // Gentle galaxy drift when far away; settles when docked
+        const rotSpeed = lerp(0.00018, 0.0, clamp((curAlpha - 0.3) / 0.7, 0, 1));
+        galaxyRot += rotSpeed * 16;
+
+        ctx.save();
+        ctx.translate(w / 2, h / 2 + curTranslateY);
+
+        // 1. Ambient Nebula Glow in Center
+        const neb = ctx.createRadialGradient(0, 0, 10 * s, 0, 0, 390 * s);
+        neb.addColorStop(0, `rgba(122, 185, 143, ${0.09 * curAlpha})`);
+        neb.addColorStop(0.5, `rgba(155, 142, 194, ${0.05 * curAlpha})`);
+        neb.addColorStop(1, 'rgba(10, 10, 10, 0)');
+        ctx.fillStyle = neb;
+        ctx.beginPath();
+        ctx.arc(0, 0, 390 * s, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Deep-Space Starfield
+        stars.forEach(st => {
+            const twinkle = 0.65 + 0.35 * Math.sin(t * st.tw + st.x * 10);
+            ctx.fillStyle = `rgba(220, 235, 226, ${st.a * twinkle * curAlpha})`;
+            ctx.beginPath();
+            ctx.arc(st.x * w * 0.5, st.y * h * 0.5, st.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        ctx.scale(s, s);
+
+        // Update subtle organic floating motion on nodes
+        const cosR = Math.cos(galaxyRot), sinR = Math.sin(galaxyRot);
+        nodes.forEach(n => {
+            if (n === draggedNode || n.type === 'core') return;
+            const floatX = Math.cos(t * 0.0009 + n.phase) * 5;
+            const floatY = Math.sin(t * 0.0011 + n.phase) * 5;
+            const rx = n.ox * cosR - n.oy * sinR;
+            const ry = n.ox * sinR + n.oy * cosR;
+            n.x = rx + floatX;
+            n.y = ry + floatY;
+        });
+
+        // Hit-testing when interactive
+        hoveredNode = null;
+        if (isInteractive && pointer.active) {
+            const wp = screenToWorld(pointer.x, pointer.y);
+            for (let i = nodes.length - 1; i >= 0; i--) {
+                const n = nodes[i];
+                const dx = wp.x - n.x, dy = wp.y - n.y;
+                const hitR = n.type === 'core' ? 24 : (n.type === 'main' ? 22 : 16);
+                if (dx * dx + dy * dy <= hitR * hitR) {
+                    hoveredNode = n;
+                    break;
+                }
+            }
+            cv.style.cursor = hoveredNode ? (draggedNode ? 'grabbing' : 'pointer') : 'default';
+        }
+
+        // 3. Draw Edges / Constellation Links
+        links.forEach(l => {
+            const isHot = hoveredNode && (l.source === hoveredNode || l.target === hoveredNode);
+            ctx.beginPath();
+            ctx.moveTo(l.source.x, l.source.y);
+            ctx.lineTo(l.target.x, l.target.y);
+            if (isHot) {
+                ctx.strokeStyle = `rgba(168, 230, 192, ${0.85 * curAlpha})`;
+                ctx.lineWidth = 1.8;
+            } else if (l.strength === 'strong') {
+                ctx.strokeStyle = `rgba(122, 185, 143, ${0.34 * curAlpha})`;
+                ctx.lineWidth = 1.3;
+            } else {
+                ctx.strokeStyle = `rgba(155, 142, 194, ${0.22 * curAlpha})`;
+                ctx.lineWidth = 0.9;
+            }
+            ctx.stroke();
+        });
+
+        // 4. Draw Nodes & Labels
+        nodes.forEach(n => {
+            const isHov = hoveredNode === n;
+            const radius = n.r * (isHov ? 1.35 : 1);
+
+            // Node outer halo
+            if (n.type !== 'sub' || n.highlight || isHov) {
+                const haloR = radius * (isHov ? 3.4 : 2.4);
+                const g = ctx.createRadialGradient(n.x, n.y, radius * 0.2, n.x, n.y, haloR);
+                g.addColorStop(0, isHov ? `rgba(168, 230, 192, ${0.55 * curAlpha})` : `rgba(122, 185, 143, ${0.25 * curAlpha})`);
+                g.addColorStop(1, 'rgba(10, 10, 10, 0)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, haloR, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Node core circle
+            ctx.fillStyle = isHov ? '#ffffff' : n.color;
+            ctx.globalAlpha = curAlpha;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (n.type === 'core' || n.type === 'main' || isHov) {
+                ctx.strokeStyle = isHov ? '#a8e6c0' : 'rgba(255,255,255,0.25)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, radius + 3.5, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Node Labels (Sub-node labels fade in smoothly as galaxy zooms closer)
+            const labelAlpha = n.type === 'sub'
+                ? clamp((curAlpha - 0.35) / 0.65, 0, 1) * (isHov ? 1 : 0.85)
+                : curAlpha;
+
+            if (labelAlpha > 0.04) {
+                ctx.globalAlpha = labelAlpha;
+                ctx.textAlign = 'center';
+                if (n.type === 'core') {
+                    ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillStyle = '#ededed';
+                    ctx.fillText(n.label, n.x, n.y + radius + 18);
+                } else if (n.type === 'main') {
+                    ctx.font = '600 12.5px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillStyle = isHov ? '#a8e6c0' : '#ededed';
+                    ctx.fillText(n.label, n.x, n.y - radius - 9);
+                } else {
+                    ctx.font = (isHov || n.highlight ? '600 ' : '400 ') + '10.5px "JetBrains Mono", monospace';
+                    ctx.fillStyle = isHov ? '#a8e6c0' : (n.highlight ? '#d4f5e0' : '#a6a6a6');
+                    ctx.fillText(n.label, n.x, n.y + radius + 13);
+                }
+            }
+            ctx.globalAlpha = 1;
+        });
+
+        ctx.restore();
+    }
+
+    window.__drawGalaxy = renderGalaxy;
+})();
+
+/* =========================================================================
+   TYPEWRITER EFFECT
+   ========================================================================= */
+(function initTyped() {
     const roles = [
-      "Polymath & Full-Stack Builder",
-      "Mechanical & Electronics Explorer",
-      "AI & Systems Architecture",
-      "Filmmaker & Visual Storyteller"
+        'Polymath & Systems Builder',
+        'Mechanical Engineer & CAD Designer',
+        'AI Video & Automation Architect',
+        'IoT, Robotics & DIY Maker'
     ];
-    let rIdx = 0, cIdx = 0, isDel = false;
-    const typeEl = document.getElementById('type-target');
-    function runTypewriter() {
-      const current = roles[rIdx];
-      typeEl.textContent = isDel ? current.substring(0, cIdx - 1) : current.substring(0, cIdx + 1);
-      cIdx += isDel ? -1 : 1;
-      let delay = isDel ? 35 : 70;
-      if (!isDel && cIdx === current.length) {
-        delay = 2000;
-        isDel = true;
-      } else if (isDel && cIdx === 0) {
-        isDel = false;
-        rIdx = (rIdx + 1) % roles.length;
-        delay = 400;
-      }
-      setTimeout(runTypewriter, delay);
-    }
-    runTypewriter();
-
-    /* 3. FLUID BACKGROUND KNOWLEDGE GRAPH WITH SPACESHIP DOCKING PHYSICS */
-    const gCanvas = document.getElementById('knowledge-canvas');
-    const gCtx = gCanvas.getContext('2d');
-    let gWidth, gHeight;
-
-    function resizeGraph() {
-      gWidth = gCanvas.width = window.innerWidth;
-      gHeight = gCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeGraph);
-    resizeGraph();
-
-    let gNodes = [
-      { id: 'me', label: 'Parsa Samimi', x: 0, y: 0, r: 15, color: '#d97736', type: 'core' },
-      { id: 'mech', label: 'Mechanical Eng', x: -160, y: -90, r: 10, color: '#8b949e', parent: 'me' },
-      { id: 'elec', label: 'Electronics & IoT', x: 170, y: -80, r: 10, color: '#8b949e', parent: 'me' },
-      { id: 'soft', label: 'Software & AI', x: -130, y: 110, r: 10, color: '#8b949e', parent: 'me' },
-      { id: 'media', label: 'Media & YouTube', x: 150, y: 100, r: 12, color: '#d97736', parent: 'me', url: 'https://www.youtube.com/@Parsa_Samimi' },
-      { id: 'diy', label: 'DIY & Fabrication', x: 0, y: -150, r: 10, color: '#8b949e', parent: 'me' },
-      // Leaves
-      { label: 'Engine Teardown', x: -250, y: -130, r: 6, color: '#4b525d', parent: 'mech' },
-      { label: 'Peltier GPU Cooler', x: 0, y: -220, r: 6, color: '#4b525d', parent: 'diy' },
-      { label: 'ESP32 / Arduino', x: 260, y: -120, r: 6, color: '#4b525d', parent: 'elec' },
-      { label: 'Smart Home Cluster', x: 240, y: -20, r: 6, color: '#4b525d', parent: 'elec' },
-      { label: 'Second Brain AI', x: -210, y: 190, r: 8, color: '#3dd68c', parent: 'soft' },
-      { label: 'DaVinci / Premiere', x: 230, y: 170, r: 6, color: '#4b525d', parent: 'media' },
-      { label: '@Parsa_Samimi', x: 190, y: 240, r: 9, color: '#d97736', parent: 'media', url: 'https://www.youtube.com/@Parsa_Samimi' }
-    ];
-
-    // Scroll interpolation variables
-    let currentScale = 0.45;
-    let targetScale = 0.45;
-    let currentOpacity = 0.18;
-    let targetOpacity = 0.18;
-
-    function handleScrollGraph() {
-      const scrollY = window.scrollY;
-      const dock = document.getElementById('graph-dock');
-      const about = document.getElementById('about');
-
-      const aboutTop = about.offsetTop;
-      const dockTop = dock.offsetTop;
-      const heroThreshold = aboutTop * 0.5;
-
-      if (scrollY <= heroThreshold) {
-        // ۱. در بخش Hero: دور، کوچک و محو
-        targetScale = 0.45;
-        targetOpacity = 0.18;
-        gCanvas.classList.remove('interactive');
-      } else if (scrollY > heroThreshold && scrollY < dockTop - 100) {
-        // ۲. حرکت از Hero به سمت About و Dock: زوم تدریجی و افزایش وضوح
-        const progress = (scrollY - heroThreshold) / (dockTop - 100 - heroThreshold);
-        targetScale = 0.45 + progress * (1.0 - 0.45);
-        targetOpacity = 0.18 + progress * (1.0 - 0.18);
-        gCanvas.classList.remove('interactive');
-      } else {
-        // ۳. رسیدن به Dock و بعد از آن (حتی رفتن به Now، Journey، Contact):
-        // گراف مثل سفینه فرود آمده و روی scale=1.0 و opacity=1.0 کاملاً ثابت می‌ماند و دیگر دور نمی‌شود!
-        targetScale = 1.0;
-        targetOpacity = 1.0;
-        gCanvas.classList.add('interactive');
-      }
-    }
-
-    window.addEventListener('scroll', handleScrollGraph, { passive: true });
-    handleScrollGraph();
-
-    // Drag and Click Interaction
-    let dragNode = null;
-    let startX = 0, startY = 0;
-    let isDragging = false;
-
-    gCanvas.addEventListener('mousedown', e => {
-      if (!gCanvas.classList.contains('interactive')) return;
-      const rect = gCanvas.getBoundingClientRect();
-      const mx = (e.clientX - rect.left - gWidth / 2) / currentScale;
-      const my = (e.clientY - rect.top - gHeight / 2) / currentScale;
-
-      startX = e.clientX;
-      startY = e.clientY;
-      isDragging = false;
-
-      for (let n of gNodes) {
-        if (Math.hypot(n.x - mx, n.y - my) < n.r + 10) {
-          dragNode = n;
-          break;
-        }
-      }
-    });
-
-    window.addEventListener('mousemove', e => {
-      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 5) {
-        isDragging = true;
-      }
-      if (!dragNode) return;
-      const rect = gCanvas.getBoundingClientRect();
-      dragNode.x = (e.clientX - rect.left - gWidth / 2) / currentScale;
-      dragNode.y = (e.clientY - rect.top - gHeight / 2) / currentScale;
-    });
-
-    window.addEventListener('mouseup', e => {
-      if (!isDragging && dragNode && dragNode.url) {
-        window.open(dragNode.url, '_blank');
-      }
-      dragNode = null;
-    });
-
-    // Render Loop
-    let time = 0;
-    function renderGraph() {
-      time += 0.015;
-
-      // Smooth lerp for scale and opacity
-      currentScale += (targetScale - currentScale) * 0.08;
-      currentOpacity += (targetOpacity - currentOpacity) * 0.08;
-
-      gCtx.clearRect(0, 0, gWidth, gHeight);
-      gCtx.save();
-      gCtx.globalAlpha = currentOpacity;
-      gCtx.translate(gWidth / 2, gHeight / 2);
-      gCtx.scale(currentScale, currentScale);
-
-      // Idle floating vibration when in deep space
-      const floatX = Math.sin(time) * 4 * (1.1 - currentScale);
-      const floatY = Math.cos(time * 0.8) * 4 * (1.1 - currentScale);
-      gCtx.translate(floatX, floatY);
-
-      // Draw Edges
-      gCtx.lineWidth = 1.2;
-      gNodes.forEach(n => {
-        if (n.parent) {
-          const p = gNodes.find(item => item.id === n.parent || item.label === n.parent);
-          if (p) {
-            gCtx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-            gCtx.beginPath();
-            gCtx.moveTo(n.x, n.y);
-            gCtx.lineTo(p.x, p.y);
-            gCtx.stroke();
-          }
-        }
-      });
-
-      // Draw Nodes
-      gNodes.forEach(n => {
-        gCtx.fillStyle = n.color;
-        gCtx.beginPath();
-        gCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        gCtx.fill();
-
-        // Rings for clickable links (YouTube / Channel)
-        if (n.url) {
-          gCtx.strokeStyle = 'rgba(217, 119, 54, 0.6)';
-          gCtx.lineWidth = 2.5;
-          gCtx.stroke();
-        }
-
-        // Labels
-        gCtx.font = '11px "JetBrains Mono", monospace';
-        gCtx.fillStyle = n.type === 'core' ? '#ffffff' : (n.url ? '#d97736' : '#949da8');
-        gCtx.textAlign = 'center';
-        gCtx.fillText(n.label, n.x, n.y + n.r + 15);
-      });
-
-      gCtx.restore();
-      requestAnimationFrame(renderGraph);
-    }
-    renderGraph();
-
-    /* 4. JOURNEY FOX & JUMP */
-    const stages = [
-      { year: "2016", text: "2016 > Hands-on mechanics: teardown of small engines, structural fixes, and learning circuit fundamentals." },
-      { year: "2018", text: "2018 > Embedded hardware projects, Arduino microcontrollers, custom logic and first software algorithms." },
-      { year: "2020", text: "2020 > Professional camera work & video editing; documentary film production and media storytelling." },
-      { year: "2022", text: "2022 > Advanced fabrication: designed custom TEC GPU coolers, welded chassis mods & smart home relays." },
-      { year: "2024", text: "2024 > Launched YouTube channel (@Parsa_Samimi) delivering deep dives into engineering and critical thinking." },
-      { year: "2026", text: "2026 > Engineering autonomous multimodal AI second-brain systems & expanding polymath architectures." }
-    ];
-
-    let curStage = 0;
-    const foxCanvas = document.getElementById('fox-canvas');
-    const fCtx = foxCanvas.getContext('2d');
-    let fWidth, fHeight;
-
-    function resizeFox() {
-      const rect = foxCanvas.getBoundingClientRect();
-      fWidth = foxCanvas.width = rect.width;
-      fHeight = foxCanvas.height = rect.height;
-    }
-    window.addEventListener('resize', resizeFox);
-    resizeFox();
-
-    let foxX = 0, targetX = 0, jumpY = 0, jumpVy = 0;
-    setTimeout(() => { foxX = targetX = fWidth * 0.1; }, 50);
-
-    const stageEl = document.getElementById('j-stage');
-    const yearEl = document.getElementById('j-year');
-    const logEl = document.getElementById('j-log');
-    const meters = document.querySelectorAll('.jmeter');
-    let typingTimer = null;
-
-    function typeLog(text) {
-      clearInterval(typingTimer);
-      logEl.textContent = "";
-      let i = 0;
-      typingTimer = setInterval(() => {
-        if (i < text.length) {
-          logEl.textContent += text[i];
-          i++;
+    const el = document.getElementById('typed');
+    if (!el) return;
+    let ri = 0, ci = 0, del = false;
+    function tick() {
+        const cur = roles[ri % roles.length];
+        if (!del) {
+            ci++;
+            el.textContent = cur.slice(0, ci);
+            if (ci >= cur.length) { del = true; setTimeout(tick, 1700); return; }
         } else {
-          clearInterval(typingTimer);
+            ci--;
+            el.textContent = cur.slice(0, ci);
+            if (ci <= 0) { del = false; ri++; setTimeout(tick, 280); return; }
         }
-      }, 16);
+        setTimeout(tick, del ? 28 : 55);
     }
+    tick();
+})();
 
-    function goToStage(idx) {
-      if (idx < 0 || idx >= stages.length) return;
-      curStage = idx;
-      stageEl.textContent = `STAGE 0${curStage + 1} / 0${stages.length}`;
-      yearEl.textContent = `YEAR ${stages[curStage].year}`;
-      meters.forEach((m, i) => m.classList.toggle('active', i <= curStage));
-      typeLog(stages[curStage].text);
-      targetX = fWidth * 0.1 + (curStage / (stages.length - 1)) * (fWidth * 0.8);
-      jumpVy = -7.5;
+/* =========================================================================
+   RETRO FOX JOURNEY & CONTACT MASCOT (Adapted for Parsa Samimi)
+   ========================================================================= */
+const FOXSIT = ["....O.O..", "...OOOOO.", "L..OEOOO.", "LLOOOOOO.", ".LOOOOOO.", ".LOOOOOO.", "..OOOOOO.", "..D.DD.D."];
+const FOXJUMP = ["L..........O.", ".LL......OOOO", ".OOOOOOOOOEDO", "DLLOOOOOOOOOL", "...D......D.."];
+function foxColor(ch) { return ch === 'O' ? '#cf7a3a' : ch === 'L' ? '#f2e3c8' : ch === 'E' ? '#16100c' : '#3a2a1c'; }
+function drawFox(x, cx, gy, pose, face, ps = 4) {
+    const S = pose === 'jump' ? FOXJUMP : FOXSIT, w = S[0].length, h = S.length;
+    for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
+        const ch = S[r][c]; if (ch === '.') continue;
+        x.fillStyle = foxColor(ch);
+        x.fillRect(Math.round(cx + (c - w / 2) * ps * face), Math.round(gy - (h - r) * ps), ps, ps);
     }
+}
 
-    document.getElementById('btn-next').onclick = () => goToStage((curStage + 1) % stages.length);
-    document.getElementById('btn-prev').onclick = () => goToStage((curStage - 1 + stages.length) % stages.length);
-    typeLog(stages[0].text);
+function foxJourney() {
+    const cv = document.getElementById('jcv');
+    if (!cv) return null;
+    let x = fit(cv);
+    window.addEventListener('resize', () => { x = fit(cv); });
+    const J = [
+        [2016, "studied mechanical engineering & industrial drafting in SolidWorks"],
+        [2019, "dove into professional photography, videography & visual editing"],
+        [2022, "combined DIY wood, metal & leather craft with electronics tinkering"],
+        [2024, "built Arduino & ESP32 IoT smart-home systems and robotics prototypes"],
+        [2025, "engineered RAG chatbots, Linux self-hosted servers & AI workflows"],
+        [2026, "scaling automated ComfyUI video pipelines & multi-domain systems"]
+    ];
+    let n = J.length, cur = 0, spriteX = 0, jumpP = 1, jFrom = 0, jTo = 0, shown = 0, frame = 0, face = 1, initX = false;
+    const MAR = 44, nodeX = i => MAR + i * ((cv._w - MAR * 2) / (n - 1)), groundY = () => cv._h * 0.6;
+    const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
 
-    function renderFox() {
-      fCtx.clearRect(0, 0, fWidth, fHeight);
-      const groundY = fHeight - 14;
-
-      fCtx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
-      fCtx.setLineDash([4, 6]);
-      fCtx.beginPath();
-      fCtx.moveTo(fWidth * 0.08, groundY);
-      fCtx.lineTo(fWidth * 0.92, groundY);
-      fCtx.stroke();
-      fCtx.setLineDash([]);
-
-      stages.forEach((_, i) => {
-        const sx = fWidth * 0.1 + (i / (stages.length - 1)) * (fWidth * 0.8);
-        fCtx.fillStyle = i <= curStage ? '#d97736' : 'rgba(255,255,255,0.15)';
-        fCtx.fillRect(sx - 2, groundY - 2, 4, 4);
-      });
-
-      foxX += (targetX - foxX) * 0.12;
-      jumpY += jumpVy;
-      jumpVy += 0.45;
-      if (jumpY >= 0) { jumpY = 0; jumpVy = 0; }
-
-      const fx = Math.floor(foxX - 10);
-      const fy = Math.floor(groundY - 18 + jumpY);
-      
-      fCtx.fillStyle = '#d97736';
-      fCtx.fillRect(fx + 2, fy + 4, 10, 8);
-      fCtx.fillRect(fx + 8, fy, 6, 6);
-      fCtx.fillRect(fx + 9, fy - 2, 2, 2);
-      fCtx.fillRect(fx + 13, fy - 2, 2, 2);
-      fCtx.fillRect(fx - 2, fy + 6, 4, 4);
-
-      fCtx.fillStyle = '#ffffff';
-      fCtx.fillRect(fx + 4, fy + 8, 4, 3);
-      fCtx.fillRect(fx + 12, fy + 3, 3, 3);
-      fCtx.fillRect(fx - 2, fy + 6, 2, 2);
-
-      fCtx.fillStyle = '#090a0d';
-      fCtx.fillRect(fx + 11, fy + 1, 1, 2);
-      fCtx.fillRect(fx + 3, fy + 12, 2, 3);
-      fCtx.fillRect(fx + 8, fy + 12, 2, 3);
-
-      requestAnimationFrame(renderFox);
+    function update() {
+        document.getElementById('jstage').textContent = 'STAGE ' + String(cur + 1).padStart(2, '0') + '/' + String(n).padStart(2, '0');
+        document.getElementById('jyr').textContent = 'YEAR ' + J[cur][0];
+        let b = ''; for (let i = 0; i < n; i++) b += '<i class="' + (i <= cur ? 'on' : '') + '"></i>';
+        document.getElementById('jbar').innerHTML = b;
+        document.getElementById('jprev').disabled = cur === 0;
+        document.getElementById('jnext').disabled = cur === n - 1;
+        shown = 0;
     }
-    renderFox();
-  </script>
+    function setCur(i) {
+        i = Math.max(0, Math.min(n - 1, i));
+        if (i === cur && initX) return;
+        face = i > cur ? 1 : (i < cur ? -1 : face);
+        jFrom = spriteX || nodeX(cur); jTo = nodeX(i); jumpP = 0; cur = i; update();
+    }
+    document.getElementById('jprev').addEventListener('click', () => setCur(cur - 1));
+    document.getElementById('jnext').addEventListener('click', () => setCur(cur + 1));
+    cv.addEventListener('click', e => {
+        const r = cv.getBoundingClientRect(); const mx = e.clientX - r.left;
+        let b = 1e9, bi = 0;
+        for (let i = 0; i < n; i++) { const d = Math.abs(mx - nodeX(i)); if (d < b) { b = d; bi = i; } }
+        setCur(bi);
+    });
+    window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') setCur(cur - 1);
+        if (e.key === 'ArrowRight') setCur(cur + 1);
+    });
+    update();
+
+    return () => {
+        frame++; const gy = groundY(); x.clearRect(0, 0, cv._w, cv._h);
+        if (!initX) { spriteX = nodeX(0); jTo = spriteX; initX = true; }
+        x.fillStyle = '#1d2a22'; for (let gx = 0; gx < cv._w; gx += 10) x.fillRect(gx, gy + 10, 6, 3);
+        x.strokeStyle = 'rgba(122,185,143,0.25)'; x.lineWidth = 2;
+        x.beginPath(); x.moveTo(nodeX(0), gy); x.lineTo(nodeX(n - 1), gy); x.stroke();
+        for (let i = 0; i < n; i++) {
+            const nx = nodeX(i), on = i === cur, done = i < cur;
+            x.fillStyle = on ? '#a8e6c0' : done ? '#7ab98f' : '#324a3c';
+            const s = on ? 9 : 6;
+            x.fillRect(Math.round(nx - s / 2), Math.round(gy - s / 2), s, s);
+            if (on) { x.strokeStyle = '#a8e6c0'; x.lineWidth = 1; x.strokeRect(Math.round(nx - 7), Math.round(gy - 7), 14, 14); }
+            x.fillStyle = on ? '#a8e6c0' : 'rgba(150,170,158,0.45)';
+            x.font = (on ? 'bold ' : '') + '11px "JetBrains Mono"'; x.textAlign = 'center';
+            x.fillText(J[i][0], nx, gy + 30);
+        }
+        let pose = 'sit', yoff = 0;
+        if (jumpP < 1) {
+            jumpP = Math.min(1, jumpP + 0.05); const e = ease(jumpP);
+            spriteX = lerp(jFrom, jTo, e); yoff = Math.sin(jumpP * Math.PI) * 40; pose = 'jump';
+        } else {
+            spriteX = jTo; yoff = Math.abs(Math.sin(frame * 0.05)) * 1.5;
+        }
+        drawFox(x, spriteX, gy - yoff, pose, face);
+        if (frame % 2 === 0 && shown < J[cur][1].length) shown++;
+        document.getElementById('jlog').innerHTML = '<span class="yr">' + J[cur][0] + ' &gt; </span>' + J[cur][1].slice(0, shown);
+    };
+}
+
+function globeContact(cv) {
+    const x = fit(cv);
+    return () => {
+        const w = cv._w, h = cv._h; x.clearRect(0, 0, w, h); const t = performance.now();
+        const ps = Math.max(6, Math.round(Math.min(w, h) / 42)), cx = w / 2, gy = h * 0.70;
+        x.strokeStyle = gp(0.32, 0.3); x.lineWidth = 2; x.setLineDash([ps, ps]);
+        x.beginPath(); x.moveTo(w * 0.14, gy + 3); x.lineTo(w * 0.86, gy + 3); x.stroke(); x.setLineDash([]);
+        const T = 4200, ph = (t % T) / T; let pose = 'sit', yoff = 0;
+        if (ph < 0.16) { const j = ph / 0.16; yoff = Math.sin(j * Math.PI) * ps * 4.5; pose = 'jump'; }
+        x.fillStyle = 'rgba(0,0,0,0.28)'; x.beginPath(); x.ellipse(cx, gy + 3, Math.max(2, ps * 3.4 - yoff * 0.2), ps * 1.05, 0, 0, 7); x.fill();
+        drawFox(x, cx, gy - yoff, pose, 1, ps);
+        const bob = Math.sin(t * 0.003) * 2, bw = ps * 13, bh = ps * 4.2, bx = cx - bw * 0.30, by = gy - ps * 13 - bob;
+        x.fillStyle = '#0c130e'; x.strokeStyle = gp(0.18, 0.7); x.lineWidth = 1.5;
+        x.beginPath(); x.roundRect(bx, by, bw, bh, 5); x.fill(); x.stroke();
+        x.fillStyle = gp(0.18, 0.7); x.beginPath(); x.moveTo(bx + ps * 1.6, by + bh); x.lineTo(bx + ps * 2.6, by + bh + ps * 1.6); x.lineTo(bx + ps * 3.4, by + bh); x.closePath(); x.fill();
+        x.fillStyle = gp(0.05, 0.95); x.font = ((ps * 2.3) | 0) + 'px VT323, monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillText("let's build!", bx + bw / 2, by + bh / 2 + 1); x.textBaseline = 'alphabetic';
+    };
+}
+
+/* Pixel-art tile backgrounds for Now cards */
+function pixDraw(x, rows, ox, oy, ps, col) {
+    for (let r = 0; r < rows.length; r++) {
+        const row = rows[r];
+        for (let c = 0; c < row.length; c++) {
+            const ch = row[c]; if (ch === '.' || ch === ' ') continue;
+            x.fillStyle = col[ch] || '#888'; x.fillRect(ox + c * ps, oy + r * ps, ps, ps);
+        }
+    }
+}
+const SPR_ROVER = ["....E.........", "...CCC........", "....M.........", "....M.SSSSS...", "..BBBBBBBBBB..", ".BBBBBBBBBBBB.", ".BbBBBBBBBBbB.", ".BBBBBBBBBBBB.", "..T...T...T...", ".WoW.WoW.WoW..", ".WWW.WWW.WWW.."];
+const COL_ROVER = { E: '#a8e6c0', C: '#c8d4cc', M: '#6b7d72', S: '#5fb0a0', B: '#4a5a50', b: '#38463e', T: '#262626', W: '#141414', o: gp(0.05, 0.9) };
+const SPR_LANDER = ["......D......", ".....AAA.....", "....AAAAA....", "....AWAWA....", "...AAAAAAA...", "..GGGGGGGGG..", ".GgGGGGGGGgG.", ".GGGGGGGGGGG.", ".GgGGGGGGGgG.", "..GGGGNGGGG..", ".L...NNN...L.", "F.....N.....F"];
+const COL_LANDER = { D: '#8a9a90', A: '#5a6b61', a: '#44524a', W: '#a8e6c0', G: '#c79a4a', g: '#9a7636', L: '#6b7d72', F: '#5a6b61', N: '#333333' };
+const AH_ROCK = (function () { const r = [1, 0.72, 0.95, 0.6, 0.86, 0.55, 1, 0.7, 0.9, 0.52, 0.84, 0.74], p = []; for (let i = 0; i < r.length; i++) { const a = i / r.length * Math.PI * 2; p.push([Math.cos(a) * r[i], Math.sin(a) * r[i]]); } return p; })();
+
+function roverTile(cv) {
+    let x = fit(cv); return () => {
+        if (cv.clientWidth && Math.abs(cv.clientWidth - cv._w) > 1) x = fit(cv);
+        const w = cv._w, h = cv._h; x.clearRect(0, 0, w, h); const t = performance.now();
+        const ps = Math.max(4, Math.min(6, Math.round(Math.min(w, h) / 32))), sw = 14 * ps, gy = h - 9, ox = w - sw - 14, period = ps * 5, off = (t * 0.045) % period;
+        x.fillStyle = gp(0.42, 0.4); for (let gx = ox - period; gx < ox + sw + period; gx += period) x.fillRect(Math.round(gx - off), gy, ps * 3, Math.max(2, Math.round(ps * 0.4)));
+        pixDraw(x, SPR_ROVER, ox, Math.round(gy - 11 * ps + Math.sin(t * 0.005) * ps * 0.5), ps, COL_ROVER);
+    };
+}
+function landerTile(cv) {
+    let x = fit(cv); return () => {
+        if (cv.clientWidth && Math.abs(cv.clientWidth - cv._w) > 1) x = fit(cv);
+        const w = cv._w, h = cv._h; x.clearRect(0, 0, w, h); const t = performance.now();
+        const ps = Math.max(4, Math.min(6, Math.round(Math.min(w, h) / 32))), sw = 13 * ps, sh = 12 * ps, ox = w - sw - 16, oy = Math.round(h - sh - 18 + Math.sin(t * 0.0016) * ps * 0.7);
+        const ecx = ox + 6 * ps + ps / 2, ey = oy + 12 * ps, f = Math.floor(t / 80) % 2;
+        x.fillStyle = '#e0903a'; x.fillRect(Math.round(ecx - ps), ey, 2 * ps, Math.round((f ? 2.2 : 1.5) * ps));
+        pixDraw(x, SPR_LANDER, ox, oy, ps, COL_LANDER);
+    };
+}
+function asteroidTile(cv) {
+    let x = fit(cv); return () => {
+        if (cv.clientWidth && Math.abs(cv.clientWidth - cv._w) > 1) x = fit(cv);
+        const w = cv._w, h = cv._h; x.clearRect(0, 0, w, h); const t = performance.now();
+        const sc = Math.max(9, Math.min(15, Math.min(w, h) / 6.5));
+        const rx = w - sc * 1.8 - 14, ry = h - sc * 1.8 - 14 + Math.sin(t * 0.0016) * 3;
+        x.strokeStyle = '#ededed'; x.lineWidth = 1.4; x.beginPath();
+        const rot = t * 0.0004;
+        for (let i = 0; i < AH_ROCK.length; i++) { const p = AH_ROCK[i], ca = Math.cos(rot), sa = Math.sin(rot), px = rx + (p[0] * ca - p[1] * sa) * sc, py = ry + (p[0] * sa + p[1] * ca) * sc; i ? x.lineTo(px, py) : x.moveTo(px, py); }
+        x.closePath(); x.stroke();
+    };
+}
+
+/* Main Animation Loop & Observers */
+const runners = [];
+[['gl', globeContact], ['tileRover', roverTile], ['tileLander', landerTile], ['tileAsteroid', asteroidTile]].forEach(d => {
+    const cv = document.getElementById(d[0]);
+    if (cv) { const draw = d[1](cv); runners.push({ cv, draw, vis: true }); window.addEventListener('resize', () => fit(cv)); }
+});
+const foxDraw = foxJourney();
+if (foxDraw) runners.push({ cv: document.getElementById('jcv'), draw: foxDraw, vis: true });
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+    const r = runners.find(r => r.cv === e.target);
+    if (r) r.vis = e.isIntersecting;
+}), { threshold: 0 });
+runners.forEach(r => io.observe(r.cv));
+
+function loop(t) {
+    if (window.__drawGalaxy) window.__drawGalaxy(t);
+    for (const r of runners) if (r.vis) { try { r.draw(); } catch (e) {} }
+    requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+window.addEventListener('mousemove', e => {
+    document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+    document.documentElement.style.setProperty('--my', e.clientY + 'px');
+});
+const mb = document.getElementById('menu-button'), mm = document.getElementById('mobile-menu');
+mb.addEventListener('click', () => mm.style.display = mm.style.display === 'flex' ? 'none' : 'flex');
+document.querySelectorAll('.m-link').forEach(l => l.addEventListener('click', () => mm.style.display = 'none'));
+
+const rev = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); rev.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
+
+const sections = document.querySelectorAll('section[id]'), navLinks = document.querySelectorAll('.nav-link');
+const nob = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => nob.observe(s));
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
